@@ -1,7 +1,7 @@
 # SV<sup>2</sup> User Guide
 
 ## Table of Contents
-1. [Introduction](#introduction)
+1. [Introduction](introduction)
    * [Preprocessing](#preprocessing)
    * [Feature Extraction](#feature-extraction)
    * [Genotyping](#genotyping)
