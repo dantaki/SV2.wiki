@@ -3,8 +3,8 @@
 ## Table of Contents
 1. [Introduction](introduction)
    * [Preprocessing](introduction#preprocessing)
-   * [Feature Extraction](feature-extraction)
-   * [Genotyping](#genotyping)
+   * [Feature Extraction](introduction#feature-extraction)
+   * [Genotyping](introduction#genotyping)
 2. [Installation](#installation)
    * [Prerequisites](#prerequisites)
    * [`pip` install](#install-with-pip)
