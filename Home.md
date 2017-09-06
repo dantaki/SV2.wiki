@@ -2,8 +2,8 @@
 
 ## Table of Contents
 1. [Introduction](introduction)
-   * [Preprocessing](#preprocessing)
-   * [Feature Extraction](#feature-extraction)
+   * [Preprocessing](introduction#preprocessing)
+   * [Feature Extraction](feature-extraction)
    * [Genotyping](#genotyping)
 2. [Installation](#installation)
    * [Prerequisites](#prerequisites)
