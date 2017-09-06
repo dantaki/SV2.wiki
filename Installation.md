@@ -1,0 +1,85 @@
+## Installation
+
+### Prerequisites
+* [python 2.7](https://www.python.org/)
+  * [cython](https://github.com/cython/cython)
+  * [numpy](http://www.numpy.org/)
+  * [pandas](http://pandas.pydata.org/)
+  * [pybedtools](https://daler.github.io/pybedtools/)
+  * [pysam 0.9+](https://github.com/pysam-developers/pysam)
+  * [scikit-learn 0.17](http://scikit-learn.org)
+* [bedtools 2.25.0](https://github.com/arq5x/bedtools2/releases) or later
+
+
+### Install with `pip`
+
+*Recommended*
+
+```
+pip install http://downloads.sourceforge.net/project/sv2/sv2-1.3.tar.gz
+```
+
+### Manual Install
+
+> [Source Files :floppy_disk:](#source-files)
+
+```
+wget http://downloads.sourceforge.net/project/sv2/sv2-1.3.zip # sv2-1.3.tar.gz also available
+unzip sv2-1.3.zip
+cd sv2-1.3/
+
+python setup.py install [--prefix <PYTHONPATH>]
+```
+* define `--prefix <PYTHONPATH>` for local installation
+* ignore numpy compilation warnings
+
+### Configure
+
+SV<sup>2</sup> requires one FASTA file to run.
+
+* [hg19 FASTA](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/human_g1k_v37.fasta.gz)
+
+* [hg38 FASTA](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/GRCh38_reference_genome/GRCh38_full_analysis_set_plus_decoy_hla.fa)
+
+```
+sv2 -hg19 <hg19.fasta> -hg38 <hg38.fasta>
+```
+
+### Check Installation
+
+```
+$ sv2 -help 
+
+usage: sv2 [-h] [-i I] [-r R] [-c C] [-g G] [-pcrfree] [-M] [-s S] [-o O]
+           [-pre PRE] [-feats FEATS] [-hg19 HG19] [-hg38 HG38]
+
+                       ____
+  _____________   ___ |___ \
+ /   _____/\   \ /   // ___/
+ \_____  \  \   Y   //_____)
+ /        \  \     /
+/_________/   \___/
+Support Vector Structural Variation Genotyper
+Version 1.3.1    Author: Danny Antaki <dantaki@ucsd.edu>    github.com/dantaki/SV2
+
+optional arguments:
+  -h, --help       show this help message and exit
+
+genotype arguments:
+  -i I, -in I      Tab delimited input [ ID, BAM-PATH, VCF-PATH, M/F ]
+  -r R, -cnv R     SV to genotype. Either in BED or VCF format
+  -c C, -cpu C     Parallelize sample-wise. 1 per cpu
+  -g G, -genome G  Reference genome build [ hg19, hg38 ]
+  -pcrfree         GC content normalization for PCR free libraries
+  -M               bwa mem -M compatibility. Split-reads flagged as secondary instead of supplementary
+  -s S, -seed S    Preprocessing: integer seed for genome shuffling
+  -o O, -out O     output
+  -pre PRE         Preprocessing output directory
+  -feats FEATS     Feature extraction output directory
+
+configure arguments:
+  -hg19 HG19       hg19 FASTA
+  -hg38 HG38       hg38 FASTA
+```
+
+If you get this error: `Error detail: Resource temporarily unavailable` there is not enough memory to run SV<sup>2</sup> in your shell.
