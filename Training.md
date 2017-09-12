@@ -66,9 +66,9 @@ The companion [jupyter notebook](https://github.com/dantaki/SV2/blob/master/sv2/
 
 | REF | ALT | Genotype | copy_number |
 | ----| --- | -------- | ----------- | 
-| <CN1> | <CN0>,<CN2>  | 2/2 | 4        |
-| <CN1> | <CN0>,<CN2>  | 1/2 | 2        |
-| <CN1> | <CN2>,<CN3>  | 0/2 | 4        |
+| \<CN1\> | \<CN0\>,\<CN\2>  | 2/2 | 4        |
+| \<CN1\> | \<CN0\>,\<CN2\>  | 1/2 | 2        |
+| \<CN1\> | \<CN2\>,\<CN3\>  | 0/2 | 4        |
 
 ## Training SVM Classifiers
 
