@@ -1,4 +1,4 @@
-## Input Arguments
+### Input Arguments
 
 | Input Arguments | Description 
 | ----------------| -----------
@@ -6,7 +6,7 @@
 -b \| -bed      | Bed file(s) of SVs
 -v \| -vcf      | VCF file(s) of SVs
 
-## Genotype Arguments
+### Genotype Arguments
 
 |Genotype Arguments | Description
 | ----------------- | -------------
@@ -21,14 +21,14 @@
 -pre | Preprocessing output directory. *Skips preprocessing*
 -feats | Feature output directory. *Skips feature extraction*
 
-## Classifier Arguments
+### Classifier Arguments
 
 |Classifier Arguments | Description |
 |---------------------| ----------- |
 | -load-clf           | Add custom classifiers. `-load-clf <clf.JSON>`
 | -clf                | Specify classifiers for genotyping [default] 
 
-## Configure Arguments
+### Configure Arguments
 | Configure Arguments | Description |
 | ---------------- | ---------- |
 | -hg19 | hg19 FASTA file | 
