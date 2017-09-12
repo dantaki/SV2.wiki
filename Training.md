@@ -1,5 +1,3 @@
-# Training
-
 *Warning: for advanced users. Knowledge of python and scikit-learn is recommended*
 
 Users are able to retrain the default SV<sup>2</sup> classifiers as well as [training custom supervised classifiers](Training#custom-feature-extraction).
@@ -44,7 +42,9 @@ $ ls sv2_training_features/
 
 The header is formatted for the companion [jupyter notebook](https://github.com/dantaki/SV2/blob/master/sv2/training/sv2_training.ipynb)
 
-**VERY IMPORTANT:bangbang:** before training, users have to populate the values in `copy_number`. The default output is `NA` and the expected output for the companion [jupyter notebook](https://github.com/dantaki/SV2/blob/master/sv2/training/sv2_training.ipynb) is the following:
+**VERY IMPORTANT:bangbang:
+
+** before training, users have to populate the values in `copy_number`. The default output is `NA` and the expected output for the companion [jupyter notebook](https://github.com/dantaki/SV2/blob/master/sv2/training/sv2_training.ipynb) is the following:
 
 * Biallelic SVs
 
