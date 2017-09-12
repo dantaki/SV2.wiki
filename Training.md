@@ -6,9 +6,7 @@ Included in the SV<sup>2</sup> source package are the original training set and 
 
 ## SV<sup>2</sup> Training Set
 
-The default training set is packaged with the source distribution. 
-
-The files are located here after extracting the source package:
+The default training set is packaged with the source package:
 
 ```
 $ ls sv2-VERSION/sv2/training/1kgp_training_data
@@ -44,7 +42,7 @@ The header is formatted for the companion [jupyter notebook](https://github.com/
 
 **VERY IMPORTANT:bangbang:**
 
-before training, users have to populate the values in `copy_number`. The default output is `NA` and the expected output for the companion [jupyter notebook](https://github.com/dantaki/SV2/blob/master/sv2/training/sv2_training.ipynb) is the following:
+before training, users have to populate the values in `copy_number`. The expected output for the companion [jupyter notebook](https://github.com/dantaki/SV2/blob/master/sv2/training/sv2_training.ipynb) is the following:
 
 * Biallelic SVs
 
@@ -64,7 +62,7 @@ before training, users have to populate the values in `copy_number`. The default
 | 1           | 0 (REF)      |
 | 2           | 1 (DUP:ALT)  |
 
-Above is tabulated the expected values for `copy_number` in the `sv2train` output. The companion [jupyter notebook](https://github.com/dantaki/SV2/blob/master/sv2/training/sv2_training.ipynb) encodes the genotype labels as copy number for simplicity. This is useful if a user wants to include variants with multiple alleles such as,
+The companion [jupyter notebook](https://github.com/dantaki/SV2/blob/master/sv2/training/sv2_training.ipynb) encodes genotype labels as copy number for simplicity. This is useful for users that wish to include variants with multiple alleles such as,
 
 | REF | ALT | Genotype | copy_number |
 | ----| --- | -------- | ----------- | 
@@ -78,11 +76,13 @@ The jupyter notebook is located in the source package here: `sv2-VERSION/sv2/tra
 
 A copy is also available on [github](https://github.com/dantaki/SV2/blob/master/sv2/training/sv2_training.ipynb)
 
-This notebook is designed to guide users into training genotyping classifiers. It is important to chose a name for your classifier, this name will be later loaded into SV<sup>2</sup>
+This notebook is designed for retraining the default training set, but users can supply their own data given correct file names. 
+
+It is important to chose a name for your classifier, this name will be later [loaded into SV<sup>2</sup>](Training#adding-new-classifiers-to-sv2)
 
 The output of the jupyter notebook is a JSON file containing the paths to the trained classifiers. The models are saved in pickle `.pkl` files. 
 
-It is **very important** to not alter the paths in the JSON file or the pickle files themselves. 
+**VERY IMPORTANT:bangbang:** do not alter the paths in the JSON file or the pickle files themselves.
 
 ## Adding New Classifiers to SV<sup>2</sup>
 
