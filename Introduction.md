@@ -12,7 +12,7 @@ For more information or citing SV<sup>2</sup> please refer to the [bioRxiv prepr
 
 SV<sup>2</sup> preprocessing records the median coverage, insert size, read length for each chromosome for downstream normalization of features. Preprocessing statistics are obtained for each chromosome in 100 random nonoverlapping regions 100kb in length. The default random seed is 42, but can be altered with the `[-s|-seed] INT` option.
 
-[Preprocessing output](#preprocessing-output) can be found in `sv2_preprocessing/` in the current working directory. If preprocessing has been completed, supplying `-pre sv2_preprocessing/` to the SV<sup>2</sup> command will bypass this stage.
+[Preprocessing output](Output#preprocessing-output) can be found in `sv2_preprocessing/` in the current working directory. If preprocessing has been completed, supplying `-pre sv2_preprocessing/` to the SV<sup>2</sup> command will bypass this stage.
  
 ### Feature Extraction
 
