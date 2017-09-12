@@ -76,8 +76,8 @@ ls *sv2_input.txt
 ##### Run SV<sup>2</sup> for individual samples
 
 ```
-sv2 -i HG00096_sv2_input.txt -r chr21_forestSV.bed -M -o HG00096_sv2
-sv2 -i HG01051_sv2_input.txt -r chr21_forestSV.bed -M -o HG01051_sv2
+sv2 -i HG00096_sv2_input.txt -b chr21_forestSV.bed -M -o HG00096_sv2
+sv2 -i HG01051_sv2_input.txt -b chr21_forestSV.bed -M -o HG01051_sv2
 ```
 
 **Note**: since the BAM files were algined with bwa mem with the legacy `-M` option that flags split-reads as secondary, supply the `-M` flag to SV<sup>2</sup>
@@ -85,7 +85,7 @@ sv2 -i HG01051_sv2_input.txt -r chr21_forestSV.bed -M -o HG01051_sv2
 ##### Run SV<sup>2</sup> for multiple samples
 
 ```
-sv2 -i sv2_input.txt -r chr21_forestSV.bed -M -o sv2_forestSV
+sv2 -i sv2_input.txt -b chr21_forestSV.bed -M -o sv2_forestSV
 ```
 
 ##### Parallelize by Sample
@@ -93,7 +93,7 @@ sv2 -i sv2_input.txt -r chr21_forestSV.bed -M -o sv2_forestSV
 When given multiple samples, SV<sup>2</sup> can run samples in parallel reducing run time.
 
 ```
-sv2 -i sv2_input.txt -r chr21_forestSV.bed -M -c 2 -o sv2_forestSV
+sv2 -i sv2_input.txt -b chr21_forestSV.bed -M -c 2 -o sv2_forestSV
 ```
 
 #### Genotype SV: Skip Preprocessing
@@ -107,7 +107,7 @@ Skipping preprocessing allows the user to genotype another set of SVs with the s
 
 mv sv2_features/ sv2_forestSV_features/
 
-sv2 -i sv2_input.txt -r ALL.wgs.integrated_sv_map_v1.20130502.chr21.sv.genotypes.vcf -M -pre sv2_preprocessing/ -o sv2_tut_1KGP
+sv2 -i sv2_input.txt -v ALL.wgs.integrated_sv_map_v1.20130502.chr21.sv.genotypes.vcf -M -pre sv2_preprocessing/ -o sv2_tut_1KGP
 
 ```
 
@@ -118,6 +118,6 @@ Skipping feature extraction allows the user to combine or subset samples in the 
 ```
 head -n 1 sv2_input.txt >sv2_subset.txt
 
-sv2 -i sv2_input.txt -r chr21_forestSV.bed -pre sv2_preprocessing/ -feats sv2_forestSV_features/ -M -o sv2_tut_forestSV_subset
+sv2 -i sv2_input.txt -b chr21_forestSV.bed -pre sv2_preprocessing/ -feats sv2_forestSV_features/ -M -o sv2_tut_forestSV_subset
 
 ```
