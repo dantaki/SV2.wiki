@@ -49,9 +49,10 @@ sv2 -hg19 <hg19.fasta> -hg38 <hg38.fasta>
 
 ```
 $ sv2 -help 
-
-usage: sv2 [-h] [-i I] [-r R] [-c C] [-g G] [-pcrfree] [-M] [-s S] [-o O]
-           [-pre PRE] [-feats FEATS] [-hg19 HG19] [-hg38 HG38]
+usage: sv2 [-h] [-i I] [-b [B [B ...]]] [-v [V [V ...]]] [-c C] [-g G]
+           [-pcrfree] [-M] [-s S] [-o O] [-merge] [-min-ovr MIN_OVR]
+           [-pre PRE] [-feats FEATS] [-load-clf LOAD_CLF] [-clf CLF]
+           [-hg19 HG19] [-hg38 HG38]
 
                        ____
   _____________   ___ |___ \
@@ -60,26 +61,37 @@ usage: sv2 [-h] [-i I] [-r R] [-c C] [-g G] [-pcrfree] [-M] [-s S] [-o O]
  /        \  \     /
 /_________/   \___/
 Support Vector Structural Variation Genotyper
-Version 1.3.1    Author: Danny Antaki <dantaki@ucsd.edu>    github.com/dantaki/SV2
+Version 1.3.2    Author: Danny Antaki <dantaki@ucsd.edu>    github.com/dantaki/SV2
 
 optional arguments:
-  -h, --help       show this help message and exit
+  -h, --help            show this help message and exit
+
+input arguments:
+  -i I, -in I           Tab delimited input [ID, BAM-PATH, VCF-PATH, M/F]
+  -b [B [B ...]], -bed [B [B ...]]
+                        BED file(s)
+  -v [V [V ...]], -vcf [V [V ...]]
+                        VCF file(s)
 
 genotype arguments:
-  -i I, -in I      Tab delimited input [ ID, BAM-PATH, VCF-PATH, M/F ]
-  -r R, -cnv R     SV to genotype. Either in BED or VCF format
-  -c C, -cpu C     Parallelize sample-wise. 1 per cpu
-  -g G, -genome G  Reference genome build [ hg19, hg38 ]
-  -pcrfree         GC content normalization for PCR free libraries
-  -M               bwa mem -M compatibility. Split-reads flagged as secondary instead of supplementary
-  -s S, -seed S    Preprocessing: integer seed for genome shuffling
-  -o O, -out O     output
-  -pre PRE         Preprocessing output directory
-  -feats FEATS     Feature extraction output directory
+  -c C, -cpu C          Parallelize sample-wise. 1 per cpu
+  -g G, -genome G       Reference genome build [hg19, hg38]
+  -pcrfree              GC content normalization for PCR free chemistries
+  -M                    bwa mem -M compatibility. Split-reads flagged as secondary instead of supplementary
+  -s S, -seed S         Preprocessing integer seed for genome shuffling
+  -o O, -out O          Output
+  -merge                Merge SV after genotyping
+  -min-ovr MIN_OVR      Minimum reciprocal overlap for merging SVs [0.8]
+  -pre PRE              Preprocessing output directory
+  -feats FEATS          Feature extraction output directory
 
-configure arguments:
-  -hg19 HG19       hg19 FASTA
-  -hg38 HG38       hg38 FASTA
+classifier arguments:
+  -load-clf LOAD_CLF    Add custom classifiers. -load-clf <clf.JSON>
+  -clf CLF              Specify classifiers for genotyping [default]
+
+config arguments:
+  -hg19 HG19            hg19 FASTA
+  -hg38 HG38            hg38 FASTA
 ```
 
 If you get this error: `Error detail: Resource temporarily unavailable` there is not enough memory to run SV<sup>2</sup> in your shell.
