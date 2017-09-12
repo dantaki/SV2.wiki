@@ -33,9 +33,12 @@ When defining a VCF for a given sample, the sample identifier in the VCF header 
 
 ### SV Input
 
-`[-r|-cnv] SV_LIST` 
+`[-b | -bed] BED file(s) ...`
+`[-v | -vcf] VCF file(s) ...` 
 
-SV<sup>2</sup> requires either a BED or VCF file of deletions and duplications.
+SV<sup>2</sup> requires either BED or VCF files of deletions and duplications.
+
+Users can submit multiple BED or VCF files in the command `sv2 -i in.txt -b del.bed dup.bed ... -v del.vcf ...`
 
 #### BED Input
 
@@ -45,7 +48,7 @@ The first four columns must be formatted in this order below,
 
 CHROM | START | END | SV TYPE
 ---- | ---- | ----- | -----
-chr1 | 100 | 200 | DEL
+chr1 | 100 | 200 | DEL_ALU
 chr1 | 500 | 1000 | DUP
 
 Failure to format this file correctly will result in a warning or Segmentation Fault. See [Troubleshooting](#troubleshooting)
