@@ -16,17 +16,16 @@
 *Recommended*
 
 ```
-pip install http://downloads.sourceforge.net/project/sv2/sv2-1.3.tar.gz
+pip install https://github.com/dantaki/SV2/releases/download/v1.3/sv2-1.3.2.tar.gz
 ```
-
 ### Manual Install
 
 > [Source Files :floppy_disk:](#source-files)
 
 ```
-wget http://downloads.sourceforge.net/project/sv2/sv2-1.3.zip # sv2-1.3.tar.gz also available
-unzip sv2-1.3.zip
-cd sv2-1.3/
+wget https://github.com/dantaki/SV2/releases/download/v1.3/sv2-1.3.2.tar.gz
+tar -zxvf sv2-1.3.2.tar.gz
+cd sv2-1.3.2/
 
 python setup.py install [--prefix <PYTHONPATH>]
 ```
