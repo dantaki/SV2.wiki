@@ -16,14 +16,14 @@
 *Recommended*
 
 ```
-pip install https://github.com/dantaki/SV2/releases/download/v1.3/sv2-1.3.2.tar.gz
+pip install https://github.com/dantaki/SV2/releases/download/sv2v1.3.2/sv2-1.3.2.tar.gz
 ```
 ### Manual Install
 
 > [Source Files :floppy_disk:](#source-files)
 
 ```
-wget https://github.com/dantaki/SV2/releases/download/v1.3/sv2-1.3.2.tar.gz
+wget https://github.com/dantaki/SV2/releases/download/sv2v1.3.2/sv2-1.3.2.tar.gz
 tar -zxvf sv2-1.3.2.tar.gz
 cd sv2-1.3.2/
 
