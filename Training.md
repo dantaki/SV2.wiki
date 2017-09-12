@@ -42,7 +42,7 @@ The header is formatted for the companion [jupyter notebook](https://github.com/
 
 **VERY IMPORTANT:bangbang:**
 
-before training, users have to populate the values in `copy_number`. The expected output for the companion [jupyter notebook](https://github.com/dantaki/SV2/blob/master/sv2/training/sv2_training.ipynb) is the following:
+before training, users have to populate the values in `copy_number`. The expected values for the companion [jupyter notebook](https://github.com/dantaki/SV2/blob/master/sv2/training/sv2_training.ipynb) is the following:
 
 * Biallelic SVs
 
@@ -66,7 +66,7 @@ The companion [jupyter notebook](https://github.com/dantaki/SV2/blob/master/sv2/
 
 | REF | ALT | Genotype | copy_number |
 | ----| --- | -------- | ----------- | 
-| \<CN1\> | \<CN0\>,\<CN\2>  | 2/2 | 4        |
+| \<CN1\> | \<CN0\>,\<CN2\>  | 2/2 | 4        |
 | \<CN1\> | \<CN0\>,\<CN2\>  | 1/2 | 2        |
 | \<CN1\> | \<CN2\>,\<CN3\>  | 0/2 | 4        |
 
@@ -86,7 +86,7 @@ The output of the jupyter notebook is a JSON file containing the paths to the tr
 
 ## Adding New Classifiers to SV<sup>2</sup>
 
-A JSON file containing paths to classifier models saved in pickle files is required to add new classifiers. 
+A JSON file containing paths to classifier models is required to add new classifiers. 
 
 Pass the JSON file to the SV<sup>2</sup> `-load-clf` command
 
@@ -98,7 +98,7 @@ This command appends new classifiers to the SV<sup>2</sup> classifier JSON file 
 
 ## Genotyping with New Classifiers
 
-After loading the classifiers with the `-load-clf` command, users can specify which model to genotype on with the `-clf <classifier-name>` option. 
+After loading the classifiers with the `-load-clf` command, users can specify which model to genotype with the `-clf <classifier-name>` option. 
 
 ```
 # genotype with default classifiers
