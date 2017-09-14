@@ -13,7 +13,7 @@ ID | BAM PATH | VCF PATH | Gender [M/F]
 NA12878 | /bam/NA12878.bam | /vcf/NA12878_SNVs.vcf.gz | F
 HG00096 | /bam/HG00096.bam | /vcf/HG00096_SNVs.vcf.gz | M
 
-The sample information file must be tab-delimited with four columns. Failure to format this file correctly will result in a `Segmentation Fault`.
+The sample information file must be tab or space delimited with four columns. Failure to format this file correctly will result in a `Segmentation Fault`.
 
 Each row of the sample information file corresponds to a sample. The sample information file can contain multiple samples and can be run in parallel given `[-c|-cpu NUMBER_OF_THREADS]`. 
 
