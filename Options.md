@@ -9,8 +9,17 @@
   * [`-g | -genome`](Options#reference-genome)
   * [`-pcrfree`](Options#pcrfree-libraries)
   * [`-M`](Options#bwa-mem--m-compatibility)
+  * [`-o | -out`](Options#output)
+  * [`-merge`](Options#merging-divergent-breakpoints)
+  * [`-min-ovr`](Options#minimum-reciprocal-overlap-for-merging)
+  * [`-pre`](Options#skip-preprocessing)
+  * [`-feats`](Options#skip-feature-extraction)
 * [Classifier Arguments](Options#classifier-arguments)
+  * [`-load-clf`](Options#load-a-new-classifer)
+  * [`-clf`](Options#genotype-with-a-new-classifer)
 * [Config Arguments](Options#config-arguments)
+  * [`-hg19`](Options#hg19-fasta)
+  * [`-hg38`](Options#hg38-fasta)
 
 ---
 
