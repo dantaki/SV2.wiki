@@ -167,7 +167,7 @@ Pass the JSON file to the `-load-clf` argument to add more classifiers to SV<sup
 
 After loading a new classifier, specify the name of the classifier in the `-clf` argument to genotype variants with that classifier. The original classifier from SV<sup>2</sup> is named `default`, and this is the default classifier. 
 
-```
+---
 
 ## Config Arguments
 
@@ -186,3 +186,4 @@ Before genotyping, users have to supply the full path to FASTA files for SV<sup>
 ```
 -hg38    PATH        hg38 FASTA file
 ```
+`-hg38` takes the full path to a faidx indexed FASTA file for the hg38 (GRCh38) reference build. 
