@@ -30,7 +30,7 @@ $ gunzip human_g1k_v37.fasta.gz
 $ samtools faidx human_g1k_v37.fasta
 
 # configure SV<sup>2</sup>
-$ sv2 -hg19 human_g1k_v37.fasta
+$ sv2 -hg19 /full/path/to/human_g1k_v37.fasta
 ``` 
 
 --- 
