@@ -1,9 +1,9 @@
 ---
 
 * [Input Arguments](Options#input-arguments)
-  * [-i | -in](Options#sample-information)
-  * [-b | -bed](Options#bed)
-  * [-v | -vcf](Options#vcf)
+  * [`-i | -in`](Options#sample-information)
+  * [`-b | -bed`](Options#bed)
+  * [`-v | -vcf`](Options#vcf)
 * [Genotype Arguments](Options#genotype-arguments)
 * [Classifier Arguments](Options#classifier-arguments)
 * [Config Arguments](Options#config-arguments)
