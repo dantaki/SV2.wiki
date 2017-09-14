@@ -107,17 +107,14 @@ Skipping preprocessing allows the user to genotype another set of SVs with the s
 
 mv sv2_features/ sv2_forestSV_features/
 
-sv2 -i sv2_input.txt -v ALL.wgs.integrated_sv_map_v1.20130502.chr21.sv.genotypes.vcf -M -pre sv2_preprocessing/ -o sv2_tut_1KGP
-
+sv2 -i HG00096_sv2_input.txt -v ALL.wgs.integrated_sv_map_v1.20130502.chr21.sv.genotypes.vcf -M -pre sv2_preprocessing/ -o HG00096_1KGP
+sv2 -i HG01051_sv2_input.txt -v ALL.wgs.integrated_sv_map_v1.20130502.chr21.sv.genotypes.vcf -M -pre sv2_preprocessing/ -o HG01051_1KGP
 ```
 
 #### Genotype SV: Skip Feature Extraction
 
-Skipping feature extraction allows the user to combine or subset samples in the final output.
+Skipping feature extraction allows users to combine genotypes from multiple samples. This is useful for those who wish to create a large genotype matrix. 
 
 ```
-head -n 1 sv2_input.txt >sv2_subset.txt
-
-sv2 -i sv2_input.txt -b chr21_forestSV.bed -pre sv2_preprocessing/ -feats sv2_forestSV_features/ -M -o sv2_tut_forestSV_subset
-
+sv2 -i sv2_input.txt -v ALL.wgs.integrated_sv_map_v1.20130502.chr21.sv.genotypes.vcf -pre sv2_preprocessing/ -feats sv2_features/ -M -o 1kgp_sv2
 ```
