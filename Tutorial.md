@@ -6,10 +6,10 @@ Run SV<sup>2</sup> to genotype SV called on chromosome 21 in two samples from th
 2. [Download Tutorial Files](Tutorial#download-tutorial-files)
 3. [Generate Sample Information Input](Tutorial#generate-sample-information-input)
 4. [Genotype SV](Tutorial#genotype-sv)
-  * [genotype individual samples](Tutorial#run-sv2-for-individual-samples)
-  * [genotype multiple samples](Tutorial#run-sv2-for-multiple-samples)
-  * [skip preprocessing](Tutorial#genotype-sv-skip-preprocessing)
-  * [skip feature extraction](Tutorial#genotype-sv-skip-feature-extraction)
+   * [genotype individual samples](Tutorial#run-sv2-for-individual-samples)
+   * [genotype multiple samples](Tutorial#run-sv2-for-multiple-samples)
+   * [skip preprocessing](Tutorial#genotype-sv-skip-preprocessing)
+   * [skip feature extraction](Tutorial#genotype-sv-skip-feature-extraction)
 
 ---
 
