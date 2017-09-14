@@ -53,37 +53,136 @@ VCF files are tab delimited, `END=` and `SVTYPE=` are required in the `INFO` col
 
 Details on the required [VCF format](https://github.com/dantaki/SV2/wiki/input#vcf-input)
 
-### Genotype Arguments
+---
 
-#### Parallelization
+## Genotype Arguments
+
+### Parallelization
 
 ```
 -c | -cpu    INT        Parallelize sample-wise: 1 per CPU [1]
 ```
 
-Given more than one sample in the sample information input, SV<sup>2</sup> can perform preprocessing and feature extraction in parallel. A subprocess is created for each sample. The 
-|Genotype Arguments | Description
-| ----------------- | -------------
--c \| -cpu | Parallelize sample-wise. 1 per CPU 
--g \| -genome | Reference genome build [hg19, hg38]. Default: hg19
--pcrfree | GC content normalization for PCR-free libraries
--M | bwa mem -M compatibility. Split-reads flagged as secondary instead of supplementary
--s \| -seed | Random seed for genome shuffling in preprocessing. Default: 42
--o \| -out | Output name
--merge | Merge SV after genotyping
--min-ovr | Minimum reciprocal overlap for merging SVs [0.8]
--pre | Preprocessing output directory. *Skips preprocessing*
--feats | Feature output directory. *Skips feature extraction*
+Given more than one sample in the sample information input, SV<sup>2</sup> can perform preprocessing and feature extraction in parallel. Each subprocess operates on one sample, this is limited by the number of cores on a CPU. 
 
-### Classifier Arguments
+By default SV<sup>2</sup> will run each sample serially. Note that SV<sup>2</sup> does not parallelize across chromosomes.
 
-|Classifier Arguments | Description |
-|---------------------| ----------- |
-| -load-clf           | Add custom classifiers. `-load-clf <clf.JSON>`
-| -clf                | Specify classifiers for genotyping [default] 
+### Reference Genome
 
-### Configure Arguments
-| Configure Arguments | Description |
-| ---------------- | ---------- |
-| -hg19 | hg19 FASTA file | 
-| -hg38 | hg38 FASTA file |
+```
+-g | -genome    STR        Reference genome build [hg19, hg38]. Default: hg19
+```
+
+Accepted reference genome builds for SV<sup>2</sup> are hg19 (GRCh37) or hg38 (GRCh38). Accepted command line argument strings are either `hg19` or `hg38`.
+
+### PCRfree Libraries
+
+```
+-pcrfree        GC content normalization for PCRfree libraries
+```
+
+SV<sup>2</sup> performs a GC content normalization for coverage estimates adapted from [CNVator](https://github.com/abyzovlab/CNVnator). Supply this flag if the samples in the sample information list were sequenced with PCRfree chemistries. 
+
+By default this flag is off and SV<sup>2</sup> assumes samples were sequenced with PCR protocols. 
+
+### bwa mem -M compatibility 
+
+```
+-M        bwa mem -M compatibility. Split-reads flagged as secondary instead of supplementary 
+```
+
+SV<sup>2</sup> can accommodate legacy alignments with chimeric reads flagged as secondary. Pass the `-M` flag if samples in the sample information file were aligned with `bwa mem -M`. 
+
+By default SV<sup>2</sup> assumes chimeric reads are flagged as supplementary. 
+
+### Random Seed
+
+```
+-s | -seed    INT        Random seed for genome shuffling in preprocessing [42]
+```  
+
+During preprocessing, SV<sup>2</sup> randomly selects reads from each chromosome to generate basic alignment statistics. The random seed is set at 42. 
+
+### Output
+
+```
+-o | -out    STR        Output name
+```
+
+Prefix for the output files in `sv2_genotypes/`
+
+### Merging Divergent Breakpoints
+
+```
+-merge        Merge SV after genotyping
+```
+
+SV<sup>2</sup> can merge breakpoints that are reciprocally overlapping by 80% (by default). This step is done reciprocally until no more SVs can be merged. The SV position with the maximum ALT genotype likelihood is retained. 
+
+By default SV<sup>2</sup> does not merge breakpoints. 
+
+### Minimum Reciprocal Overlap for Merging
+
+```
+-min-ovr    FLOAT        Minimum reciprocal overlap for merging SVs [0.8]
+``` 
+
+Users can define the minimum reciprocal overlap required for merging SVs after genotyping. The `-merge` flag is not required if `-min-ovr` option is passed. 
+
+### Skip Preprocessing
+
+```
+-pre    PATH        Preprocessing output directory. Skips preprocessing
+```
+
+Users can skip preprocessing by passing the path of the `sv2_preprocessing/` directory  to the `-pre` argument. Doing this will instruct SV<sup>2</sup> to load the values in `sv2_preprocessing/` skipping this step. This is useful if users wish to genotype a different set of variants in previously processed samples. 
+
+### Skip Feature Extraction
+
+```
+-feats    PATH        Feature output directory. Skips feature extraction
+``` 
+
+Passing the path of the `sv2_features/` to the `-feats` argument will skip this step. This is useful for users that wish to generate a genotype matrix containing multiple samples. [An example of skipping feature extraction.](https://github.com/dantaki/SV2/wiki/Tutorial#genotype-sv-skip-feature-extraction)
+
+---
+
+## Classifier Arguments
+
+### Load a New Classifier
+
+```
+-load-clf    PATH        Add custom classifiers. `-load-clf <clf.JSON>`
+```
+
+SV<sup>2</sup> can incorporate new classifiers for genotyping. Packaged with SV<sup>2</sup> is a guide on [training new classifiers](https://github.com/dantaki/SV2/blob/master/sv2/training/sv2_training.ipynb). The output of this guide is a JSON file containing paths to the new classifier. 
+
+Pass the JSON file to the `-load-clf` argument to add more classifiers to SV<sup>2</sup>. More details are located in the [Training](https://github.com/dantaki/SV2/wiki/training#adding-new-classifiers-to-sv2) section of the User Guide.
+
+### Genotype with a New Classifier
+
+```
+-clf    STR        Specify classifers for genotyping [default]
+``` 
+
+After loading a new classifier, specify the name of the classifier in the `-clf` argument to genotype variants with that classifier. The original classifier from SV<sup>2</sup> is named `default`, and this is the default classifier. 
+
+```
+
+## Config Arguments
+
+Before genotyping, users have to supply the full path to FASTA files for SV<sup>2</sup>. At least one FASTA file is required for SV<sup>2</sup> to run. Configuration needs only to be executed once or updated if the FASTA paths change. 
+
+### hg19 FASTA
+
+```
+-hg19    PATH        hg19 FASTA file
+``` 
+
+`-hg19` takes the full path to a faidx indexed FASTA file for the hg19 (GRCh37) reference build. 
+
+### hg38 FASTA
+
+```
+-hg38    PATH        hg38 FASTA file
+```
