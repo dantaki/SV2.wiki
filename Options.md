@@ -5,6 +5,10 @@
   * [`-b | -bed`](Options#bed)
   * [`-v | -vcf`](Options#vcf)
 * [Genotype Arguments](Options#genotype-arguments)
+  * [`-c | -cpu`](Options#parallelization)
+  * [`-g | -genome`](Options#reference-genome)
+  * [`-pcrfree`](Options#pcrfree-libraries)
+  * [`-M`](Options#bwa-mem--M-compatibility)
 * [Classifier Arguments](Options#classifier-arguments)
 * [Config Arguments](Options#config-arguments)
 
