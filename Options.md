@@ -1,5 +1,6 @@
 ---
-
+* [Help](Options#help)
+  * [`-h | --help`](Options#help)
 * [Input Arguments](Options#input-arguments)
   * [`-i | -in`](Options#sample-information)
   * [`-b | -bed`](Options#bed)
@@ -20,6 +21,13 @@
 * [Config Arguments](Options#config-arguments)
   * [`-hg19`](Options#hg19-fasta)
   * [`-hg38`](Options#hg38-fasta)
+
+---
+## Help
+
+```
+-h | --help         show this help message and exit
+```
 
 ---
 
