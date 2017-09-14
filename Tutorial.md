@@ -1,21 +1,37 @@
-### Overview
+## Overview
+
 Run SV<sup>2</sup> to genotype SV called on chromosome 21 in two samples from the [1000Genomes Project](http://www.internationalgenome.org/). 
- 
-A hg19 FASTA file is required to complete this tutorial.
+
+1. [Install SV<sup>2</sup>](Tutorial#install-sv2)
+2. [Download Tutorial Files](Tutorial#download-tutorial-files)
+3. [Generate Sample Information Input](Tutorial#generate-sample-information-input)
+4. [Genotype SV](Tutorial#genotype-sv)
+  * [genotype individual samples](Tutorial#run-sv2-for-individual-samples)
+  * [genotype multiple samples](Tutorial#run-sv2-for-multiple-samples)
+  * [skip preprocessing](Tutorial#genotype-sv-skip-preprocessing)
+  * [skip feature extraction](Tutorial#genotype-sv-skip-feature-extraction)
+
+---
+
+## Install SV<sup>2</sup>
+
 
 ```
-$ wget http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/human_g1k_v37.fasta.gz
+$ pip install https://github.com/dantaki/SV2/releases/download/sv2v1.3.2/sv2-1.3.2.tar.gz
+```
+
+A hg19 FASTA file is required to complete this tutorial.
+```
+$ wget ftp://ftp-trace.ncbi.nih.gov/1000genomes/ftp/technical/reference/human_g1k_v37.fasta.gz
 $ gunzip human_g1k_v37.fasta.gz
 
 # index FASTA
 $ samtools faidx human_g1k_v37.fasta
 
-# install SV<sup>2</sup>
-$ pip install https://github.com/dantaki/SV2/releases/download/sv2v1.3.2/sv2-1.3.2.tar.gz
-
 # configure SV<sup>2</sup>
 $ sv2 -hg19 human_g1k_v37.fasta
 ``` 
+
 --- 
 
 ## Download Tutorial Files
