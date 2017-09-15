@@ -10,6 +10,9 @@
   * [scikit-learn 0.17](http://scikit-learn.org)
 * [bedtools 2.25.0](https://github.com/arq5x/bedtools2/releases) or later
 
+---
+
+Users can install with `pip` or manually install SV<sup>2</sup>/.
 
 ### Install with `pip`
 
@@ -31,6 +34,8 @@ python setup.py install [--prefix <PYTHONPATH>]
 ```
 * define `--prefix <PYTHONPATH>` for local installation
 * ignore numpy compilation warnings
+
+---
 
 ### Configure
 
