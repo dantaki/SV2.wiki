@@ -9,8 +9,8 @@ Included in the SV<sup>2</sup> source package are the original training set and 
 ## Methodology
 
 1. Get a training set
-  * [SV<sup>2</sup> Training Set](Training#sv2-training-set)
-  * [Generate Your Own Training Features](Training#custom-feature-extraction)
+    * [SV<sup>2</sup> Training Set](Training#sv2-training-set)
+    * [Generate Your Own Training Features](Training#custom-feature-extraction)
 2. [Train the models](Training#training-svm-classifiers)
 3. [Add your models to SV<sup>2</sup>](Training#adding-new-classifiers-to-sv2)
 4. [Genotype with your model](Training#genotyping-with-new-classifiers)
