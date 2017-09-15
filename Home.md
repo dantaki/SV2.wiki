@@ -21,3 +21,4 @@
 8. [Tutorial](tutorial)
 9. [Troubleshooting](troubleshooting)
 10. [History](history)
+11. [Credits](credits)
