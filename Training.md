@@ -4,6 +4,8 @@ This is a guide for users to retrain the default SV<sup>2</sup> classifiers and 
 
 Included in the SV<sup>2</sup> source package are the original training set and a jupyter notebook containing instructions for (re)training. 
 
+---
+
 ## SV<sup>2</sup> Training Set
 
 The default training set is packaged with the source package:
@@ -19,6 +21,8 @@ $ ls sv2-VERSION/sv2/training/1kgp_training_data
 1kgp_lowcov_dup_malesexchrom.txt
 ```
 These files can be used for retraining in the [training SVM classifiers section](Training#training-svm-classifiers)
+
+---
 
 ## Custom Feature Extraction
 
@@ -71,6 +75,8 @@ The companion [jupyter notebook](https://github.com/dantaki/SV2/blob/master/sv2/
 | \<CN1\> | \<CN0\>,\<CN2\>  | 1/2 | 2        |
 | \<CN1\> | \<CN2\>,\<CN3\>  | 0/2 | 4        |
 
+---
+
 ## Training SVM Classifiers
 
 The jupyter notebook is located in the source package here: `sv2-VERSION/sv2/training/sv2_training.ipynb`
@@ -85,6 +91,8 @@ The output of the jupyter notebook is a JSON file containing the paths to the tr
 
 **VERY IMPORTANT:bangbang:** do not alter the paths in the JSON file or the pickle files themselves.
 
+---
+
 ## Adding New Classifiers to SV<sup>2</sup>
 
 A JSON file containing paths to classifier models is required to add new classifiers. 
@@ -96,6 +104,8 @@ $ sv2 -load-clf myclf.json
 ```
 
 This command appends new classifiers to the SV<sup>2</sup> classifier JSON file located here: `$SV2_INSTALL_LOCATION/sv2/config/sv2_clf.json`
+
+---
 
 ## Genotyping with New Classifiers
 
