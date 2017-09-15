@@ -12,7 +12,7 @@
 
 ---
 
-Users can install with `pip` or manually install SV<sup>2</sup>/.
+Users can install with `pip` or manually install SV<sup>2</sup>.
 
 ### Install with `pip`
 
