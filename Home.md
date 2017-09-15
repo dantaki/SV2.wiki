@@ -20,3 +20,4 @@
    * [*De Novo* Mutations](performance#de-novo-mutations)
 8. [Tutorial](tutorial)
 9. [Troubleshooting](troubleshooting)
+10. [History](history)
