@@ -84,7 +84,7 @@ $ ls *sv2_input.txt
 
     HG00096_sv2_input.txt
     HG01051_sv2_input.txt
-    sv2_input.txt
+    sv2_input.txt # contains both samples
 ```
 ---
 
