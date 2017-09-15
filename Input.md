@@ -9,7 +9,7 @@ A FASTA file for hg19 or hg38 is required for SV<sup>2</sup> to run. Refer to th
 ```
 -i|-in    PATH        Sample information file
 ```
-
+#### Required format for sample information file
 ID | BAM PATH | VCF PATH | Gender [M/F]
 --- | --- | --- | ---
 NA12878 | /bam/NA12878.bam | /vcf/NA12878_SNVs.vcf.gz | F
