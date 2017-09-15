@@ -13,13 +13,13 @@ HG00096 | chr21 | 5.2 | 250.0 | 449.0 | 109.711 | 6323985 | 45.0 | 61259
 
 Feature extraction output is located in the `sv2_features/` directory in the current working directory. Feature extraction can be skipped if a directory containing SV<sup>2</sup> feature extraction output via the `-feats sv2_features/` argument. [This is useful for creating a large genotype matrix of multiple samples](https://github.com/dantaki/SV2/wiki/Options#skip-feature-extraction)
 
-### Genotyping Output
+## Genotyping Output
 
-SV<sup>2</sup> outputs genotypes in BED format and VCF format in the `sv2_genotypes/` directory in the current working directory. Output file name is defined with the `[-o|-out] OUTPUT_NAME` option, the default output name is `sv2_genotypes`.
+SV<sup>2</sup> outputs genotypes in BED format and VCF format in the `sv2_genotypes/` directory in the current working directory. Output prefix name is defined with the `[-o|-out] OUTPUT_NAME` option, the default output name is `sv2_genotypes`.
 
 VCF output contains recommended standard filters and stringent filters for *de novo* mutation discovery. 
 
-#### VCF Output
+### VCF Output
 
 Median Phred-adjusted ALT genotype likelihood scores are located in the `QUAL` column; median REF genotype likelihood scores are located in the `INFO` column prefixed by `REF_GTL=`.
 
@@ -33,19 +33,21 @@ Genic overlap for each SV is recorded in the `INFO` column prefixed with `GENES=
 
 Variants that cannot be genotyped are reported as  `./.`.
  
-#### BED Output
+### BED Output
 
 BED output does not contain filtering information or annotations that are found in the VCF output. Both BED and VCF output are given the same file name, but with different extensions. The BED extension is `.txt`.
 
-### Merging SVs
+## Merging SVs
 SV<sup>2</sup> provides the option to merge SV calls. By default this option is off. 
 
 If merging is specified, variants of the same type with >=80% reciprocal overlap are merged. The variant with the highest ALT genotype likelihood is retained. 
 
-Users can define the minimum reciprocal overlap with the `-min-ovr <FLOAT>` option
+Merging is performed recursively until no more variants can be merged.
+
+Users can define the minimum reciprocal overlap with the `-min-ovr <FLOAT>` option. If `-merge` is not required if `-min-ovr` is defined.
 ```
 # merge SV after genotyping
-sv2 -i in.txt [-b ...] [-v ...] -merge
+$ sv2 -i in.txt [-b ...] [-v ...] -merge
 
 # merge SV with >50% reciprocal overlap
-sv2 -i in.txt [-b ...] [-v ...] -min-ovr 0.5
+$ sv2 -i in.txt [-b ...] [-v ...] -min-ovr 0.5
