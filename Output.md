@@ -1,20 +1,17 @@
-## Output
-
 All output is generated in the current working directory. SV<sup>2</sup> generates output files for each stage of genotyping. 
 
-### Preprocessing Output
+## Preprocessing Output
 
-Preprocessing output is located in `sv2_preprocessing/` in the current working directory. Preprocessing can be skipped if a directory containing SV<sup>2</sup> preprocessing output via the `-pre sv2_preprocessing/` argument. 
+Preprocessing output is located in `sv2_preprocessing/` in the current working directory. Users can skip preprocessing if the output directory is passed to the `-pre` argument. [This is useful for users that wish to genotype a different set of SVs in previously processed samples](https://github.com/dantaki/SV2/wiki/Options#skip-preprocessing) 
 
-##### Example Preprocessing Output
-
+#### Example Preprocessing Output
 ID | CHROM | COVERAGE_MEDIAN | READ_LENGTH_MEDIAN | INSERT_SIZE_MEDIAN | INSERT_SIZE_MAD | BAM_BP_PARSED | SNP_COVERAGE_MEDIAN | SNP_PARSED
 ---- | ---- | -------------- | ------------------ | ------------------ | --------------- | ------------- | ------------------- | ----------
 HG00096 | chr21 | 5.2 | 250.0 | 449.0 | 109.711 | 6323985 | 45.0 | 61259
 
-### Feature Output
+## Feature Output
 
-Feature extraction output is located in the `sv2_features/` directory in the current working directory. Feature extraction can be skipped if a directory containing SV<sup>2</sup> feature extraction output via the `-feats sv2_features/` argument. This is useful for merging genotypes for many samples. 
+Feature extraction output is located in the `sv2_features/` directory in the current working directory. Feature extraction can be skipped if a directory containing SV<sup>2</sup> feature extraction output via the `-feats sv2_features/` argument. [This is useful for creating a large genotype matrix of multiple samples](https://github.com/dantaki/SV2/wiki/Options#skip-feature-extraction)
 
 ### Genotyping Output
 
