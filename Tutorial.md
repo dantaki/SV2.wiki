@@ -97,7 +97,7 @@ $ sv2 -i HG00096_sv2_input.txt -b chr21_forestSV.bed -M -o HG00096_sv2
 $ sv2 -i HG01051_sv2_input.txt -b chr21_forestSV.bed -M -o HG01051_sv2
 ```
 
-**Note**: since the BAM files were algined with bwa mem with the [legacy `-M` option](https://github.com/dantaki/SV2/wiki/Options#bwa-mem--m-compatibility) that flags split-reads as secondary.
+**Note**: supply the `-M` option since the BAM files were aligned with the [legacy `bwa mem -M` option](https://github.com/dantaki/SV2/wiki/Options#bwa-mem--m-compatibility) that flags split-reads as secondary.
 
 ### Run SV<sup>2</sup> for multiple samples
 
