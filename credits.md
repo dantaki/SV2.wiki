@@ -1,5 +1,3 @@
-## Credits
-
 ### Author:
 
 * Danny Antaki
