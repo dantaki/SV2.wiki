@@ -17,21 +17,23 @@ HG00096 | /bam/HG00096.bam | /vcf/HG00096_SNVs.vcf.gz | M
 
 The sample information file must be tab or space delimited with four columns. Failure to format this file correctly will result in a `Segmentation Fault`.
 
-Each row of the sample information file corresponds to a sample. The sample information file can contain multiple samples and can be run in parallel given `[-c|-cpu NUMBER_OF_THREADS]`. 
+Each row of the file corresponds to a sample. The sample information file can contain multiple samples. Samples can be processed in parallel given `[-c|-cpu NUMBER_OF_THREADS]`. 
 
-The first column is the sample identifier. The second column contains the full path to the BAM file for that sample. Likewise, the third column contains the full path to the SNV VCF file. The SNV VCF can contain multiple samples, however the sample identifier in the first column must uniquely match one of the sample identifiers in the VCF header. The final column has the gender. Either a character `[M|F]` or an integer `[1|2]` is recognized. Integer encoding for gender is the same as PLINK fam files: 1 for male, 2 for female. Unknown genders are not supported. The purpose of including gender is to properly normalize coverage for males on sex chromosomes. 
+The first column is the sample identifier. The second and third columns are the full path to the BAM and SNV VCF file for that sample. 
+
+The SNV VCF can contain multiple samples, but the input sample identifier must uniquely match an ID in the SNV VCF header.
+
+The final column encodes the gender. Either a character `[M|F]` or an integer `[1|2]` is recognized. Integer encoding for gender is the same as PLINK fam files: 1 for male, 2 for female. Unknown genders are not supported. The purpose of including gender is to properly normalize coverage for males on sex chromosomes. 
  
 ### BAM
 
-BAM files must contain supplementary alignment tags (SA) to recognize split-reads. Without SA tags, SV<sup>2</sup> may not genotype variants well. SV<sup>2</sup> supports [BWA-MEM](http://github.com/lh3/bwa) alignments.
+BAM files must contain supplementary alignment tags (SA) that flag chimeric reads (split-reads). Without SA tags, SV<sup>2</sup> will not genotype variants well.
 
 BAM files must also be indexed with the `.bai` file in the same directory as the BAM file. 
 
 ### SNV VCF
 
-SNV VCF files must contain allele depth encoded as either `AD` or `DPR` in the format column. Additionally, VCF files must be compressed with [bgzip](http://www.htslib.org/doc/tabix.html) and indexed with [tabix](http://www.htslib.org/doc/tabix.html) with the index file in the same path as the VCF. 
-
-When defining a VCF for a given sample, the sample identifier in the VCF header must uniquely match to the sample identifier defined in the SV<sup>2</sup> input.
+SNV VCF files must contain allele depth encoded as either `AD` or `DPR` in the format column. Additionally, VCF files must be compressed with [bgzip](http://www.htslib.org/doc/tabix.html) and indexed with [tabix](http://www.htslib.org/doc/tabix.html). 
 
 ---
 
@@ -56,8 +58,7 @@ sv2 -i in.txt -b del.bed dup.bed ... -v del.vcf ...
 
 BED files must be either space or tab delimited with at least four columns, extra columns are ignored. SV type must be contain either `DEL` or `DUP`.
 
-The first four columns must be formatted in this order below,
-
+#### Required format for BED files
 CHROM | START | END | SV TYPE
 ---- | ---- | ----- | -----
 chr1 | 100 | 200 | DEL_ALU
