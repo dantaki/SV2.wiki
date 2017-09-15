@@ -48,7 +48,7 @@ SNV VCF files must contain allele depth encoded as either `AD` or `DPR` in the f
 
 SV<sup>2</sup> requires either BED or VCF files of deletions and duplications.
 
-Users can submit multiple BED or VCF files in the command 
+Users can submit multiple BED or VCF files, separating each file with a space 
 
 ```
 sv2 -i in.txt -b del.bed dup.bed ... -v del.vcf ...
