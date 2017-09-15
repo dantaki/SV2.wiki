@@ -62,8 +62,9 @@ before training, users have to populate the values in `copy_number`. The expecte
 | 1           | 0 (REF)      |
 | 2           | 1 (DUP:ALT)  |
 
-The companion [jupyter notebook](https://github.com/dantaki/SV2/blob/master/sv2/training/sv2_training.ipynb) encodes genotype labels as copy number for simplicity. This is useful for users that wish to include variants with multiple alleles such as,
+The companion [jupyter notebook](https://github.com/dantaki/SV2/blob/master/sv2/training/sv2_training.ipynb) encodes genotype labels as copy number for simplicity. This is useful for users that wish to include variants with multiple alleles.
 
+#### Examples of multiallelic SVs
 | REF | ALT | Genotype | copy_number |
 | ----| --- | -------- | ----------- | 
 | \<CN1\> | \<CN0\>,\<CN2\>  | 2/2 | 4        |
