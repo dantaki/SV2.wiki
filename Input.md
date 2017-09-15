@@ -6,7 +6,7 @@ A FASTA file for hg19 or hg38 is required for SV<sup>2</sup> to run. Refer to th
 
 ### Sample Information
 
-`[-i|-in] SAMPLE_INFORMATION.txt` 
+`-i|-in    PATH        Sample information file` 
 
 ID | BAM PATH | VCF PATH | Gender [M/F]
 --- | --- | --- | ---
@@ -33,8 +33,8 @@ When defining a VCF for a given sample, the sample identifier in the VCF header 
 
 ### SV Input
 
-`[-b | -bed] BED file(s) ...`
-`[-v | -vcf] VCF file(s) ...` 
+`[-b | -bed]    ...        BED file(s)`
+`[-v | -vcf]    ...        VCF file(s)` 
 
 SV<sup>2</sup> requires either BED or VCF files of deletions and duplications.
 
