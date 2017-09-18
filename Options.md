@@ -153,7 +153,7 @@ By default this flag is off and SV<sup>2</sup> assumes samples were sequenced wi
 
 SV<sup>2</sup> can accommodate legacy alignments with chimeric reads flagged as secondary. Pass the `-M` flag if samples in the sample information file were aligned with `bwa mem -M`. 
 
-By default SV<sup>2</sup> assumes chimeric reads are flagged as supplementary (`-M` is `False`). 
+By default SV<sup>2</sup> assumes chimeric reads are flagged as supplementary (`-M` is off). 
 
 ### Random Seed
 
