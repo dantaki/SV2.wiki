@@ -23,7 +23,7 @@ The first column is the sample identifier. The second and third columns are the 
 
 The SNV VCF can contain multiple samples, ensure the SV<sup>2</sup> sample identifier uniquely matches one ID in the SNV VCF header.
 
-The final column encodes the gender. Either a character `[M|F]` or an integer `[1|2]` is recognized. Integer encoding for gender is the same as PLINK fam files: 1 for male, 2 for female. Unknown genders are not supported. The purpose of including gender is to properly normalize coverage for males on sex chromosomes. 
+The final column encodes the gender. Either a character `[M|F]` or an integer `[1|2]` is recognized. Integer encoding for gender is the same as PLINK fam files: 1 for male, 2 for female. The purpose of including gender is to properly normalize coverage for males on sex chromosomes. 
  
 ### BAM
 
