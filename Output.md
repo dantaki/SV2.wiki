@@ -17,8 +17,6 @@ Feature extraction output is located in the `sv2_features/` directory in the cur
 
 SV<sup>2</sup> outputs genotypes in BED format and VCF format in the `sv2_genotypes/` directory in the current working directory. Output prefix name is defined with the `[-o|-out] OUTPUT_NAME` option, the default output name is `sv2_genotypes`.
 
-VCF output contains recommended standard filters and stringent filters for *de novo* mutation discovery. 
-
 ### VCF Output
 
 Median Phred-adjusted ALT genotype likelihood scores are located in the `QUAL` column; median REF genotype likelihood scores are located in the `INFO` column prefixed by `REF_GTL=`.
