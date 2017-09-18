@@ -19,7 +19,7 @@ Users can install with `pip` or manually install SV<sup>2</sup>.
 *Recommended*
 
 ```
-pip install https://github.com/dantaki/SV2/releases/download/sv2v1.3.2/sv2-1.3.2.tar.gz
+$ pip install https://github.com/dantaki/SV2/releases/download/sv2v1.3.2/sv2-1.3.2.tar.gz
 ```
 ---
 
@@ -28,11 +28,11 @@ pip install https://github.com/dantaki/SV2/releases/download/sv2v1.3.2/sv2-1.3.2
 > [Source Files :floppy_disk:](#source-files)
 
 ```
-wget https://github.com/dantaki/SV2/releases/download/sv2v1.3.2/sv2-1.3.2.tar.gz
-tar -zxvf sv2-1.3.2.tar.gz
-cd sv2-1.3.2/
+$ wget https://github.com/dantaki/SV2/releases/download/sv2v1.3.2/sv2-1.3.2.tar.gz
+$ tar -zxvf sv2-1.3.2.tar.gz
+$ cd sv2-1.3.2/
 
-python setup.py install [--prefix <PYTHONPATH>]
+$ python setup.py install [--prefix <PYTHONPATH>]
 ```
 * define `--prefix <PYTHONPATH>` for local installation
 * ignore numpy compilation warnings
@@ -48,7 +48,7 @@ SV<sup>2</sup> requires one FASTA file to run.
 * [hg38 FASTA](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/GRCh38_reference_genome/GRCh38_full_analysis_set_plus_decoy_hla.fa)
 
 ```
-sv2 -hg19 <hg19.fasta> -hg38 <hg38.fasta>
+$ sv2 -hg19 <hg19.fasta> -hg38 <hg38.fasta>
 ```
 
 ---
