@@ -21,7 +21,7 @@ Each row of the file corresponds to a sample. The sample information file can co
 
 The first column is the sample identifier. The second and third columns are the full path to the BAM and SNV VCF file for that sample. 
 
-The SNV VCF can contain multiple samples, but the input sample identifier must uniquely match an ID in the SNV VCF header.
+The SNV VCF can contain multiple samples, ensure the SV<sup>2</sup> sample identifier uniquely matches one ID in the SNV VCF header.
 
 The final column encodes the gender. Either a character `[M|F]` or an integer `[1|2]` is recognized. Integer encoding for gender is the same as PLINK fam files: 1 for male, 2 for female. Unknown genders are not supported. The purpose of including gender is to properly normalize coverage for males on sex chromosomes. 
  
