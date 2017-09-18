@@ -1,6 +1,6 @@
 ---
 
-SV<sup>2</sup> requires two input files: **(1) sample information** and **(2) BED or VCF of SVs**. 
+SV<sup>2</sup> requires two input files: (1) sample information and (2) BED or VCF of SVs. 
 
 ---
 
