@@ -1,6 +1,6 @@
-## Installation
+---
 
-### Prerequisites
+## Prerequisites
 * [python 2.7](https://www.python.org/)
   * [cython](https://github.com/cython/cython)
   * [numpy](http://www.numpy.org/)
@@ -14,14 +14,16 @@
 
 Users can install with `pip` or manually install SV<sup>2</sup>.
 
-### Install with `pip`
+## Install with `pip`
 
 *Recommended*
 
 ```
 pip install https://github.com/dantaki/SV2/releases/download/sv2v1.3.2/sv2-1.3.2.tar.gz
 ```
-### Manual Install
+---
+
+## Manual Install
 
 > [Source Files :floppy_disk:](#source-files)
 
@@ -37,7 +39,7 @@ python setup.py install [--prefix <PYTHONPATH>]
 
 ---
 
-### Configure
+## Configure
 
 SV<sup>2</sup> requires one FASTA file to run.
 
@@ -49,7 +51,9 @@ SV<sup>2</sup> requires one FASTA file to run.
 sv2 -hg19 <hg19.fasta> -hg38 <hg38.fasta>
 ```
 
-### Check Installation
+---
+
+## Check Installation
 
 ```
 $ sv2 -help 
@@ -99,3 +103,5 @@ config arguments:
 ```
 
 If you get this error: `Error detail: Resource temporarily unavailable` there is not enough memory to run SV<sup>2</sup> in your shell.
+
+---
