@@ -1,6 +1,6 @@
-The SV<sup>2</sup> command requires two input files: sample information and a list of SVs to genotype. The sample information input file contains paths to BAM and VCF files. 
+---
 
-A FASTA file for hg19 or hg38 is required for SV<sup>2</sup> to run. Refer to the [config](#configure) section for details.  
+SV<sup>2</sup> requires two input files: **(1) sample information** and **(2) BED or VCF of SVs**. 
 
 ---
 
