@@ -1,3 +1,10 @@
+##  Table of Contents
+* [Prerequisites](Installation#prerequisites)
+* [pip install](Installation#install-with-pip)
+* [Manual install](Installation#manual-install
+* [Configure SV<sup>2</sup>](Installation#configure)
+* [check installation](Installation#check-install)
+
 ---
 
 ## Prerequisites
