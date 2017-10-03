@@ -1,9 +1,9 @@
 ##  Table of Contents
 * [Prerequisites](Installation#prerequisites)
 * [pip install](Installation#install-with-pip)
-* [Manual install](Installation#manual-install
+* [Manual install](Installation#manual-install)
 * [Configure SV<sup>2</sup>](Installation#configure)
-* [check installation](Installation#check-install)
+* [Check installation](Installation#check-installation)
 
 ---
 
@@ -54,9 +54,13 @@ SV<sup>2</sup> requires one FASTA file to run.
 
 * [hg38 FASTA](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/GRCh38_reference_genome/GRCh38_full_analysis_set_plus_decoy_hla.fa)
 
+### Configure command
+*required before genotyping*
 ```
 $ sv2 -hg19 <hg19.fasta> -hg38 <hg38.fasta>
 ```
+
+Fasta files must be indexed with `samtools faidx FASTA`
 
 ---
 
