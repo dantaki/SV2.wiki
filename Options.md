@@ -28,19 +28,21 @@
   * [`-o, -out`](Options#output)
 
 ---
+
 ## Help
 
 ```
 -h | --help         show this help message and exit
 ```
 Display help message
+
 ---
 
 ## Input Arguments
 
-### Sample Information 
-
 *Required*
+
+### BAM
 
 ```
 -i, -bam    ...    BAM file(s)
@@ -81,8 +83,6 @@ VCF files are tab delimited, `END=` and `SVTYPE=` are required in the `INFO` col
 
 Details on the required [VCF format](https://github.com/dantaki/SV2/wiki/input#vcf-input)
 
----
-
 ### SNV VCF
 ```
 -snv    ...    SNV VCF file(s) 
@@ -107,6 +107,9 @@ Multiple PED files can be passed to SV<sup>2</sup>, separating by a space.
 
 [Details for PED files](https://github.com/dantaki/SV2/wiki/input#ped)
  
+ ---
+
+
 ## Genotype Arguments
 
 ### Reference Genome
@@ -223,6 +226,8 @@ Before genotyping, users have to supply the full path to FASTA files for SV<sup>
 
 `-mm10` takes the full path to a faidx indexed FASTA file for the mm10 reference build. 
 
+---
+
 ## Optional Arguments
 
 ### Temporary Directory
@@ -248,3 +253,5 @@ During preprocessing, SV<sup>2</sup> randomly selects reads from each chromosome
 ```
 
 Prefix for the output files in `sv2_genotypes/`
+
+---
