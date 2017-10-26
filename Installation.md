@@ -26,7 +26,7 @@ Users can install with `pip` or manually install SV<sup>2</sup>.
 *Recommended*
 
 ```
-$ pip install https://github.com/dantaki/SV2/releases/download/sv2v1.3.2/sv2-1.3.2.tar.gz
+$ pip install https://github.com/dantaki/SV2/releases/download/sv2v1.4.0/sv2-1.4.0.tar.gz
 ```
 ---
 
@@ -35,9 +35,9 @@ $ pip install https://github.com/dantaki/SV2/releases/download/sv2v1.3.2/sv2-1.3
 > [Source Files :floppy_disk:](#source-files)
 
 ```
-$ wget https://github.com/dantaki/SV2/releases/download/sv2v1.3.2/sv2-1.3.2.tar.gz
-$ tar -zxvf sv2-1.3.2.tar.gz
-$ cd sv2-1.3.2/
+$ wget https://github.com/dantaki/SV2/releases/download/sv2v1.4.0/sv2-1.4.0.tar.gz
+$ tar -zxvf sv2-1.4.0.tar.gz
+$ cd sv2-1.4.0/
 
 $ python setup.py install [--prefix <PYTHONPATH>]
 ```
@@ -69,52 +69,59 @@ Fasta files must be indexed with `samtools faidx FASTA`
 ## Check Installation
 
 ```
-$ sv2 -help 
-usage: sv2 [-h] [-i I] [-b [B [B ...]]] [-v [V [V ...]]] [-c C] [-g G]
-           [-pcrfree] [-M] [-s S] [-o O] [-merge] [-min-ovr MIN_OVR]
-           [-pre PRE] [-feats FEATS] [-load-clf LOAD_CLF] [-clf CLF]
-           [-hg19 HG19] [-hg38 HG38]
-
+$ sv2 -help
                        ____
   _____________   ___ |___ \
  /   _____/\   \ /   // ___/
  \_____  \  \   Y   //_____)
  /        \  \     /
 /_________/   \___/
+
 Support Vector Structural Variation Genotyper
-Version 1.3.2    Author: Danny Antaki <dantaki@ucsd.edu>    github.com/dantaki/SV2
+Version 1.4.0    Author: Danny Antaki <dantaki@ucsd.edu>    github.com/dantaki/SV2
+
+  sv2 -i <bam ...> -v <vcf ...> -b <bed ...> -snv <snv vcf ...> -p <ped ...> [OPTIONS]
+
+input arguments: github.com/dantaki/SV2/wiki/Options#input-arguments
+
+  Note: input arguments can take multiple files, separated by space <-i BAM1 BAM2 ...>
+
+  -i, -bam    ...     bam file(s)
+  -v, -vcf    ...     vcf files(s) of SVs
+  -b, -bed    ...     bed files(s) of SVs
+  -snv        ...     snv vcf files(s), must be bgzipped and tabixed
+  -p, -ped    ...     ped files(s)
+
+genotype arguments: github.com/dantaki/SV2/wiki/Options#genotype-arguments
+
+  -g, -genome         reference genome build <hg19, hg38, mm10> [default: hg19]
+  -pcrfree            GC content normalization for pcr free sequences
+  -M                  bwa mem -M compatibility, split-reads flagged as secondary instead of supplementary
+  -merge              merge overlapping SV breakpoints after genotyping
+  -min-ovr            minimum reciprocal overlap for merging [default: 0.8]
+
+  -pre                preprocessing output directory, skips preprocessing
+  -feats              feature extraction output directory, skips feature extraction
+
+classifier arguments: github.com/dantaki/SV2/wiki/Options#classifier-arguments
+
+  -load-clf           add custom classifiers (-load-clf <clf.json>)
+  -clf                define classifier for genotyping [default:default]
+
+config arguments: github.com/dantaki/SV2/wiki/Options#config-arguments
+
+  -hg19               hg19 fasta file
+  -hg38               hg38 fasta file
+  -mm10               mm10 fasta file
 
 optional arguments:
-  -h, --help            show this help message and exit
+ 
+  -T, -tmp-dir        directory for temporary files [default: working directory]
+  -s, -seed           random seed for preprocessing shuffling [default: 42]
+  -o, -out            output prefix [default: sv2_genotypes]
 
-input arguments:
-  -i I, -in I           Tab delimited input [ID, BAM-PATH, VCF-PATH, M/F]
-  -b [B [B ...]], -bed [B [B ...]]
-                        BED file(s)
-  -v [V [V ...]], -vcf [V [V ...]]
-                        VCF file(s)
-
-genotype arguments:
-  -c C, -cpu C          Parallelize sample-wise. 1 per cpu
-  -g G, -genome G       Reference genome build [hg19, hg38]
-  -pcrfree              GC content normalization for PCR free chemistries
-  -M                    bwa mem -M compatibility. Split-reads flagged as secondary instead of supplementary
-  -s S, -seed S         Preprocessing integer seed for genome shuffling
-  -o O, -out O          Output
-  -merge                Merge SV after genotyping
-  -min-ovr MIN_OVR      Minimum reciprocal overlap for merging SVs [0.8]
-  -pre PRE              Preprocessing output directory
-  -feats FEATS          Feature extraction output directory
-
-classifier arguments:
-  -load-clf LOAD_CLF    Add custom classifiers. -load-clf <clf.JSON>
-  -clf CLF              Specify classifiers for genotyping [default]
-
-config arguments:
-  -hg19 HG19            hg19 FASTA
-  -hg38 HG38            hg38 FASTA
+  -h, -help          show this message and exit
 ```
-
 If you get this error: `Error detail: Resource temporarily unavailable` there is not enough memory to run SV<sup>2</sup> in your shell.
 
 ---
