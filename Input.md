@@ -1,49 +1,35 @@
 ---
 
-SV<sup>2</sup> requires two input files: (1) sample information and (2) BED or VCF of SVs. 
+# Input 
+
+1. [BAM](input#bam) 
+2. [SV Files](input#sv-input)
+3. [SNV VCF](input#snv-vcf)
+4. [PED](input#ped)
 
 ---
 
-## Sample Information
+## BAM
 
 ```
--i|-in    PATH        Sample information file
+-i, -bam    ...    BAM file(s)
 ```
-#### Required format for sample information file
-ID | BAM PATH | VCF PATH | Gender [M/F]
---- | --- | --- | ---
-NA12878 | /bam/NA12878.bam | /vcf/NA12878_SNVs.vcf.gz | F
-HG00096 | /bam/HG00096.bam | /vcf/HG00096_SNVs.vcf.gz | M
-
-The sample information file must be tab or space delimited with four columns. Failure to format this file correctly will result in a warning or `Segmentation Fault`.
-
-Each row of the file corresponds to a sample. The sample information file can contain multiple samples. Samples can be processed in parallel given `[-c|-cpu NUMBER_OF_THREADS]`. 
-
-The first column is the sample identifier. The second and third columns are the full path to the BAM and SNV VCF file for that sample. 
-
-The SNV VCF can contain multiple samples, ensure the SV<sup>2</sup> sample identifier uniquely matches one ID in the SNV VCF header.
-
-The final column encodes the gender. Either a character `[M|F]` or an integer `[1|2]` is recognized. Integer encoding for gender is the same as PLINK fam files: 1 for male, 2 for female. The purpose of including gender is to properly normalize coverage for males on sex chromosomes. 
- 
-### BAM
 
 BAM files must contain supplementary alignment tags (SA) that flag chimeric reads (split-reads). Without SA tags, SV<sup>2</sup> will not genotype variants well.
 
-BAM files must also be indexed with the `.bai` file in the same directory as the BAM file. 
+SV<sup>2</sup> requires indexed BAMs with the `.bai` file in the same directory as the BAM file. 
 
-### SNV VCF
+SV<sup>2</sup> expects a sample name (@RG    SM:<sample_name>) in the BAM header. Sample names must be match ids in PED and SNV VCF files. 
 
-SNV VCF files must contain allele depth encoded as either `AD` or `DPR` in the format column. Additionally, VCF files must be compressed with [bgzip](http://www.htslib.org/doc/tabix.html) and indexed with [tabix](http://www.htslib.org/doc/tabix.html). 
-
----
+--- 
 
 ## SV Input
 
 ```
-[-b | -bed]    ...        BED file(s)
+-b, -bed    ...    BED file(s)
 ```
 ```
-[-v | -vcf]    ...        VCF file(s)
+-v, -vcf    ...    VCF file(s)
 ```
 
 SV<sup>2</sup> requires either BED or VCF files of deletions and duplications.
@@ -51,7 +37,7 @@ SV<sup>2</sup> requires either BED or VCF files of deletions and duplications.
 Users can submit multiple BED or VCF files, separating each file with a space 
 
 ```
-$ sv2 -i in.txt -b del.bed dup.bed -v del.vcf 
+-b del.bed dup.bed -v del.vcf 
 ```
 
 ### BED Input
@@ -72,12 +58,33 @@ SV<sup>2</sup> only supports uncompressed VCF files. VCF files must contain both
 
 ---
 
-## FASTA
+## SNV VCF
 
-SV<sup>2</sup> requires a FASTA file in either hg19 (GRCh37) or hg38 for GC content correction. 
- 
-* [hg38 FASTA](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/GRCh38_reference_genome/GRCh38_full_analysis_set_plus_decoy_hla.fa)
+```
+-snv    ...    SNV VCF(s)
+```
 
-* [hg19 FASTA](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/human_g1k_v37.fasta.gz)
+SNV VCF files must contain allele depth encoded as either `AD` or `DPR` in the format column. Additionally, VCF files must be compressed with [bgzip](http://www.htslib.org/doc/tabix.html) and indexed with [tabix](http://www.htslib.org/doc/tabix.html). 
 
-Configure SV<sup>2</sup> with `sv2 -hg19 <hg19.fasta> -hg38 <hg38.fasta>`
+VCFs from [FreeBayes](https://github.com/ekg/freebayes) and [GATK](https://software.broadinstitute.org/gatk/documentation/tooldocs/current/org_broadinstitute_gatk_tools_walkers_haplotypecaller_HaplotypeCaller.php) are compatible with SV<sup>2</sup> 
+
+SNV information is leverage for duplications that are between repetitive sequence; typically such SVs lack split-reads or discordant paired-ends.
+
+----
+
+## PED
+
+```
+-p, -ped    ...    PED file(s)
+```
+
+PED format defined by [plink](http://zzz.bwh.harvard.edu/plink/data.shtml#ped)
+
+SV<sup>2</sup> processes the individual ID and gender columns, extra columns are ignored 
+
+Gender is 1 male and 2 for female
+
+Family ID | Individual ID | Paternal ID | Maternal ID | Gender 
+--------- | ------------- | ----------- | ----------- | ------
+0         | HG00096       | 0           | 0           | 1 
+0         | NA12878       | 0           | 0           | 2
