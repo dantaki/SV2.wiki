@@ -7,7 +7,6 @@
    * [Genotyping](introduction#genotyping)
 2. [Installation](installation)
 3. [Input](input)
-   * [Sample Information](input#sample-information)
    * [SV Input](input#sv-input)
 4. [Output](output)
    * [Preprocessing Output](output#preprocessing-output)
