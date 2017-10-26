@@ -33,43 +33,7 @@
 ```
 -h | --help         show this help message and exit
 ```
-
-```
-$ sv2 --help
-
-Support Vector Structural Variation Genotyper
-Version 1.3.2    Author: Danny Antaki <dantaki@ucsd.edu>    github.com/dantaki/SV2
-
-optional arguments:
-  -h, --help            show this help message and exit
-
-input arguments:
-  -i I, -in I           Tab or space delimited input [ID, BAM-PATH, VCF-PATH, M/F]
-  -b [B [B ...]], -bed [B [B ...]]
-                        BED file(s)
-  -v [V [V ...]], -vcf [V [V ...]]
-                        VCF file(s)
-
-genotype arguments:
-  -c C, -cpu C          Parallelize sample-wise. 1 per cpu
-  -g G, -genome G       Reference genome build [hg19, hg38]
-  -pcrfree              GC content normalization for PCR free chemistries
-  -M                    bwa mem -M compatibility. Split-reads flagged as secondary instead of supplementary
-  -s S, -seed S         Preprocessing integer seed for genome shuffling
-  -o O, -out O          Output
-  -merge                Merge SV after genotyping
-  -min-ovr MIN_OVR      Minimum reciprocal overlap for merging SVs [0.8]
-  -pre PRE              Preprocessing output directory
-  -feats FEATS          Feature extraction output directory
-
-classifier arguments:
-  -load-clf LOAD_CLF    Add custom classifiers. -load-clf <clf.JSON>
-  -clf CLF              Specify classifiers for genotyping [default]
-
-config arguments:
-  -hg19 HG19            hg19 FASTA
-  -hg38 HG38            hg38 FASTA
-```
+Display help message
 ---
 
 ## Input Arguments
