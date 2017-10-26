@@ -68,7 +68,7 @@ SNV VCF files must contain allele depth encoded as either `AD` or `DPR` in the f
 
 VCFs from [FreeBayes](https://github.com/ekg/freebayes) and [GATK](https://software.broadinstitute.org/gatk/documentation/tooldocs/current/org_broadinstitute_gatk_tools_walkers_haplotypecaller_HaplotypeCaller.php) are compatible with SV<sup>2</sup> 
 
-SNV information is leverage for duplications that are between repetitive sequence; typically such SVs lack split-reads or discordant paired-ends.
+SNV information is leverage for genotyping duplications that are between repetitive sequence; typically such SVs lack split-reads or discordant paired-ends.
 
 ----
 
