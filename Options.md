@@ -5,7 +5,7 @@
   * [`-i, -bam`](Options#bam)
   * [`-b, -bed`](Options#bed)
   * [`-v, -vcf`](Options#vcf)
-  * [`-snv`](Options#-snv-vcf)
+  * [`-snv`](Options#snv-vcf)
   * [`-p, -ped`](Options#ped)
 * [Genotype Arguments](Options#genotype-arguments)
   * [`-g, -genome`](Options#reference-genome)
