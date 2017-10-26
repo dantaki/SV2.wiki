@@ -54,10 +54,12 @@ SV<sup>2</sup> requires one FASTA file to run.
 
 * [hg38 FASTA](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/technical/reference/GRCh38_reference_genome/GRCh38_full_analysis_set_plus_decoy_hla.fa)
 
+* [mm10 FASTA](http://hgdownload.cse.ucsc.edu/goldenpath/mm10/chromosomes/)
+
 ### Configure command
 *required before genotyping*
 ```
-$ sv2 -hg19 <hg19.fasta> -hg38 <hg38.fasta>
+$ sv2 -hg19 <hg19.fa> -hg38 <hg38.fa> -mm10 <mm10.fa>
 ```
 
 Fasta files must be indexed with `samtools faidx FASTA`
