@@ -7,6 +7,10 @@
 3. [SNV VCF](input#snv-vcf)
 4. [PED](input#ped)
 
+```
+sv2 -i in.bam -b sv.bed -p fam.ped -snv in.vcf
+```
+
 ---
 
 ## BAM
