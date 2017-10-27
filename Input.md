@@ -26,6 +26,7 @@ SV<sup>2</sup> requires indexed BAMs with the `.bai` file in the same directory 
 SV<sup>2</sup> expects a sample name (@RG    SM:<sample_name>) in the BAM header. Sample names must be match ids in PED and SNV VCF files. 
 
 SV<sup>2</sup> supports BAM files that were aligned using the `bwa mem -M` option. Pass the `-M` flag to the SV<sup>2</sup> command to genotype samples that used the legacy `-M` option. [Details here](https://github.com/dantaki/SV2/wiki/Options#bwa-mem--m-compatibility)
+
 --- 
 
 ## SV Input
