@@ -26,7 +26,7 @@ Users can install with `pip` or manually install SV<sup>2</sup>.
 *Recommended*
 
 ```
-$ pip install https://github.com/dantaki/SV2/releases/download/sv2v1.4.0/sv2-1.4.0.tar.gz
+$ pip --no-cache-dir install https://github.com/dantaki/SV2/releases/download/sv2v1.4.0/sv2-1.4.0.tar.gz
 ```
 ---
 
