@@ -116,6 +116,7 @@ config arguments: github.com/dantaki/SV2/wiki/Options#config-arguments
 
 optional arguments:
  
+  -L, -log            log file for standard error messages [default: sv2.err]
   -T, -tmp-dir        directory for temporary files [default: working directory]
   -s, -seed           random seed for preprocessing shuffling [default: 42]
   -o, -out            output prefix [default: sv2_genotypes]
