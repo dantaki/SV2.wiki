@@ -122,10 +122,13 @@ This command appends new classifiers to the SV<sup>2</sup> classifier JSON file 
 
 After loading the classifiers with the `-load-clf` command, users can specify which model to genotype with the `-clf <classifier-name>` option. 
 
+Genotype with default classifiers
 ```
-# genotype with default classifiers
-$ sv2 -i in.txt [-b ...] [-v ...] -clf default
+$ sv2 -i in.bam [-b ...] [-v ...] -snv in.vcf.gz -p in.ped -clf default
+```
+Genotype with a classifier named "myclf"
+```
+$ sv2 -i in.bam [-b ...] [-v ...] -snv in.vcf.gz -p in.ped -clf myclf
+```
 
-# genotype with a classifier named "myclf"
-$ sv2 -i in.txt [-b ...] [-v ...] -clf myclf
-```
+---
