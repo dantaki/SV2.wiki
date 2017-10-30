@@ -237,7 +237,7 @@ Before genotyping, users have to supply the full path to FASTA files for SV<sup>
 -L, -log    PATH    log file for standard error messages
 ```
 
-Error messages and warnings are printed to a log file. The default log file outputs to the current directory in `sv2.err`
+Error messages and warnings are printed to a log file. The default log file outputs to `$WORKING_DIR/sv2.err`
 
 ### Temporary Directory
 
