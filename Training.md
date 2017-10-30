@@ -100,7 +100,7 @@ It is important to chose a name for your classifier, this name will be later [lo
 
 The output of the jupyter notebook is a JSON file containing the paths to the trained classifiers. The models are saved in pickle `.pkl` files. 
 
-**VERY IMPORTANT:bangbang:** do not alter the paths in the JSON file or the pickle files themselves.
+**VERY IMPORTANT:bangbang:** do not alter the paths for the pickle files or paths in the JSON file.
 
 ---
 
