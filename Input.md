@@ -19,13 +19,13 @@ sv2 -i in.bam -b sv.bed -p fam.ped -snv in.vcf
 -i, -bam    ...    BAM file(s)
 ```
 
-BAM files must contain supplementary alignment tags (SA) that flag chimeric reads (split-reads). Without SA tags, SV<sup>2</sup> will not genotype variants well.
+BAM/CRAM files must contain supplementary alignment tags (SA) that flag chimeric reads (split-reads). Without SA tags, SV<sup>2</sup> will not genotype variants well.
 
-SV<sup>2</sup> requires indexed BAMs with the `.bai` file in the same directory as the BAM file. 
+SV<sup>2</sup> requires indexed BAMs/CRAMs with the index file in the same directory as the BAM/CRAM file. 
 
-SV<sup>2</sup> expects a sample name (@RG    SM:<sample_name>) in the BAM header. Sample names must be match ids in PED and SNV VCF files. 
+SV<sup>2</sup> expects a sample name (@RG    SM:<sample_name>) in the header. Sample names must be match ids in PED and SNV VCF files. 
 
-SV<sup>2</sup> supports BAM files that were aligned using the `bwa mem -M` option. Pass the `-M` flag to the SV<sup>2</sup> command to genotype samples that used the legacy `-M` option. [Details here](https://github.com/dantaki/SV2/wiki/Options#bwa-mem--m-compatibility)
+SV<sup>2</sup> supports BAM/CRAM files that were aligned using the `bwa mem -M` option. Pass the `-M` flag to the SV<sup>2</sup> command to genotype samples that used the legacy `-M` option. [Details here](https://github.com/dantaki/SV2/wiki/Options#bwa-mem--m-compatibility)
 
 --- 
 
