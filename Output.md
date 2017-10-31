@@ -28,9 +28,9 @@ Stringent filters for *de novo* mutation discovery can be found in the `INFO` co
 Variants that cannot be genotyped are reported as  `./.`.
 
 #### Variant Annotations 
-For each variant in the `INFO` column, SV<sup>2</sup> provides percent overlap annotations to common filtering criteria for disease studies. 
+For each variant in the `INFO` column, SV<sup>2</sup> provides the percent overlap to genomic elements commonly used as filters for disease studies. 
 
-Criteria includes:
+Suggested Filters:
   * Assembly gaps
   * Centromeres
   * RepeatMasker elements
@@ -39,14 +39,14 @@ Criteria includes:
   * Unmappable Regions (hg19 [DAC Blacklist](https://www.encodeproject.org/annotations/ENCSR636HFF/))
   * Common SV (hg19/hg38: [1000 Genomes Phase 3](ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/phase3/integrated_sv_map/))
 
-  * Gene Elements (RefSeq)
+`GENES=` lists all overlapping gene elements delimited by pipes `|`. Each element is formatted as `TRANSCRIPT_ID,GENE NAME,ELEMENT`
+
+ * Gene Elements (RefSeq)
      * coding exons (# overlapping / # total coding exons)
      * introns (# overlapping / # total introns)
      * UTR
      * Promoter (+1kb from TSS "upstream_1kb")
      * -1kb TSS ("downstream_1kb") 
-
-`GENES=` lists all overlapping gene elements delimited by pipes `|`. Each element is formatted as `TRANSCRIPT_ID,GENE NAME,ELEMENT`
 
 For example `chr6:20652811-20771549    DUP    hg19`:
 ```
