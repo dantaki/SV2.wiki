@@ -25,12 +25,34 @@ Median Phred-adjusted ALT genotype likelihood scores are located in the `QUAL` c
 
 Stringent filters for *de novo* mutation discovery can be found in the `INFO` column prefixed with `DENOVO_FILTER=`.
 
-Overlap to 1000 Genomes Phase 3 deletions and duplications can be found in the `INFO` column prefixed with `1000G_ID=` and `1000G_OVERLAP=` 
-
-Genic overlap for each SV is recorded in the `INFO` column prefixed with `GENES=`. Transcripts are pipe-delimited with details such as the refGene name delimited by commas. 
-
 Variants that cannot be genotyped are reported as  `./.`.
- 
+
+#### Variant Annotations 
+For each variant in the `INFO` column, SV<sup>2</sup> provides percent overlap annotations to common filtering criteria for disease studies. 
+
+Criteria includes:
+  * Assembly gaps
+  * Centromeres
+  * RepeatMasker elements
+  * Segmental Duplications (Low Copy Repeat)
+  * Short Tandem Repeats (STR)
+  * Unmappable Regions (hg19 [DAC Blacklist](https://www.encodeproject.org/annotations/ENCSR636HFF/))
+  * Common SV (hg19/hg38: [1000 Genomes Phase 3](ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/phase3/integrated_sv_map/))
+
+  * Gene Elements (RefSeq)
+     * coding exons (# overlapping / # total coding exons)
+     * introns (# overlapping / # total introns)
+     * UTR
+     * Promoter (+1kb from TSS "upstream_1kb")
+     * -1kb TSS ("downstream_1kb") 
+
+`GENES=` lists all overlapping gene elements delimited by pipes `|`. Each element is formatted as `TRANSCRIPT_ID,GENE NAME,ELEMENT`
+
+For example `chr6:20652811-20771549    DUP    hg19`:
+```
+GENES=NM_017774,CDKAL1,exon_2/16|NM_017774,CDKAL1,intron_3/15;
+```  
+
 ### BED Output
 
 BED output does not contain filtering information or annotations that are found in the VCF output. Both BED and VCF output are given the same file name, but with different extensions. The BED extension is `.txt`.
