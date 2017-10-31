@@ -1,12 +1,18 @@
 ---
 * [Help](Options#help)
   * [`-h, -help`](Options#help)
+
+---
+
 * [Input Arguments](Options#input-arguments)
   * [`-i, -bam`](Options#bam)
   * [`-b, -bed`](Options#bed)
   * [`-v, -vcf`](Options#vcf)
   * [`-snv`](Options#snv-vcf)
   * [`-p, -ped`](Options#ped)
+
+---
+
 * [Genotype Arguments](Options#genotype-arguments)
   * [`-g, -genome`](Options#reference-genome)
   * [`-pcrfree`](Options#pcrfree-libraries)
@@ -15,13 +21,22 @@
   * [`-min-ovr`](Options#minimum-reciprocal-overlap-for-merging)
   * [`-pre`](Options#skip-preprocessing)
   * [`-feats`](Options#skip-feature-extraction)
+
+---
+
 * [Classifier Arguments](Options#classifier-arguments)
   * [`-load-clf`](Options#load-a-new-classifier)
   * [`-clf`](Options#genotype-with-a-new-classifier)
+
+---
+
 * [Config Arguments](Options#config-arguments)
   * [`-hg19`](Options#hg19-fasta)
   * [`-hg38`](Options#hg38-fasta)
   * [`-mm10`](Options#mm10-fasta)
+
+---
+
 * [Optional Arguments](Options#optional-arguments)
   * [`-L, -log`](Options#log-file)
   * [`-T, -tmp-dir`](Options#temporary-directory)
