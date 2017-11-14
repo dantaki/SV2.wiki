@@ -1,5 +1,7 @@
 All output is generated in the current working directory. SV<sup>2</sup> generates output files for each stage of genotyping. 
 
+---
+
 ## Preprocessing Output
 
 Preprocessing output is located in `sv2_preprocessing/` in the current working directory. Users can skip preprocessing if the output directory is passed to the `-pre` argument. [This is useful for users that wish to genotype a different set of SVs in previously processed samples](https://github.com/dantaki/SV2/wiki/Options#skip-preprocessing) 
@@ -8,6 +10,8 @@ Preprocessing output is located in `sv2_preprocessing/` in the current working d
 ID | CHROM | COVERAGE_MEDIAN | READ_LENGTH_MEDIAN | INSERT_SIZE_MEDIAN | INSERT_SIZE_MAD | BAM_BP_PARSED | SNP_COVERAGE_MEDIAN | SNP_PARSED
 ---- | ---- | -------------- | ------------------ | ------------------ | --------------- | ------------- | ------------------- | ----------
 HG00096 | chr21 | 5.2 | 250.0 | 449.0 | 109.711 | 6323985 | 45.0 | 61259
+
+---
 
 ## Feature Output
 
@@ -24,6 +28,8 @@ The feature files contain the raw feature information used for genotyping. These
   
 Feature extraction can be skipped by passing the path to a directory containing SV<sup>2</sup> feature output to the `-feats` option. 
 
+---
+
 ## Genotyping Output
 
 SV<sup>2</sup> outputs genotypes in BED format and VCF format in the `sv2_genotypes/` directory in the current working directory. Output prefix name is defined with the `[-o|-out] OUTPUT_NAME` option, the default output name is `sv2_genotypes`.
@@ -39,16 +45,15 @@ Stringent filters for *de novo* mutation discovery can be found in the `INFO` co
 Variants that cannot be genotyped are reported as  `./.`.
 
 #### Variant Annotations 
-For each variant in the `INFO` column, SV<sup>2</sup> provides the percent overlap to genomic elements commonly used as filters for disease studies. 
+The `INFO` column, SV<sup>2</sup> contains percent overlap to genomic elements commonly used as filters for disease studies, such as
 
-Suggested Filters:
-  * Assembly gaps
-  * Centromeres
-  * RepeatMasker elements
-  * Segmental Duplications (Low Copy Repeat)
-  * Short Tandem Repeats (STR)
-  * Unmappable Regions (hg19 [DAC Blacklist](https://www.encodeproject.org/annotations/ENCSR636HFF/))
-  * Common SV (hg19/hg38: [1000 Genomes Phase 3](ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/phase3/integrated_sv_map/))
+* Assembly gaps
+* Centromeres
+* RepeatMasker elements
+* Segmental Duplications (Low Copy Repeat)
+* Short Tandem Repeats (STR)
+* Unmappable Regions (hg19 [DAC Blacklist](https://www.encodeproject.org/annotations/ENCSR636HFF/))
+* Common SV (hg19/hg38: [1000 Genomes Phase 3](ftp://ftp.1000genomes.ebi.ac.uk/vol1/ftp/phase3/integrated_sv_map/))
 
 `GENES=` lists all overlapping gene elements delimited by pipes `|`. Each element is formatted as `TRANSCRIPT_ID,GENE NAME,ELEMENT`
 
@@ -67,6 +72,8 @@ GENES=NM_017774,CDKAL1,exon_2/16|NM_017774,CDKAL1,intron_3/15;
 ### BED Output
 
 BED output does not contain filtering information or annotations that are found in the VCF output. Both BED and VCF output are given the same file name, but with different extensions. The BED extension is `.txt`.
+
+---
 
 ## Merging SVs
 SV<sup>2</sup> provides the option to merge SV calls. By default this option is off. 
