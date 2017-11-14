@@ -1,4 +1,3 @@
-# Tutorial
 ---
 ## Synopsis 
 
@@ -14,10 +13,10 @@ The version of SV<sup>2</sup> used in this guide is `v1.4.0`. You can find the s
 
 ## Tutorial Steps
 
-1. [Install SV<sup>2</sup>](Tutorial#install-sv2)
-2. [Download Tutorial Files](Tutorial#download-tutorial-files)
-3. [Run SV<sup>2</sup>](Tutorial#run-sv2)
-4. [Joint Genotyping](Tutorial#joint-genotyping)
+1. [Install SV<sup>2</sup>](Tutorial#1-install-sv2)
+2. [Download Tutorial Files](Tutorial#2-download-tutorial-files)
+3. [Run SV<sup>2</sup>](Tutorial#3-run-sv2)
+4. [Joint Genotyping](Tutorial#4-joint-genotyping)
 5. [Merge divergent breakpoints]()
 
 * [SV<sup>2</sup> Guidlines]()
@@ -89,7 +88,7 @@ $ sv2 -i HG00096_sub.bam -v 1kgp_phase3_v8_sub.vcf -snv HG00096_sub.vcf.gz -p HG
 Here's the STDOUT for the command above on my device
 
 ```
-$ sv2 -i HG00096_sub.bam -v 1kgp_phase3_v8_sub.vcf -snv HG00096_sub.vcf.gz -p HG00096.ped -o HG00096_sv2 
+$ sv2 -i HG00096_sub.bam -v 1kgp_phase3_v8_sub.vcf -snv HG00096_sub.vcf.gz -p HG00096.ped -o HG00096_sv2
 
     sv2 version:1.4.0    report bugs to <dantaki at ucsd dot edu>       error messages located in sv2_tutorial/sv2.err
     ************************************************
