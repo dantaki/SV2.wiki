@@ -6,7 +6,7 @@ All output is generated in the current working directory. SV<sup>2</sup> generat
 * [Preprocessing Output](Output#preprocessing-output)
 * [Feature Output](Output#feature-output)
 * [Genotyping Output](Output#genotyping-output)
-  * [Variant Annotation)(Output#variant-annotation)
+  * [Variant Annotation](Output#variant-annotation)
 * [Merging SV breakpoints](#merging-svs)
 ---
 
