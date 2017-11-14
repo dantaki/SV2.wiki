@@ -89,7 +89,7 @@ $ sv2 -i HG00096_sub.bam -v 1kgp_phase3_v8_sub.vcf -snv HG00096_sub.vcf.gz -p HG
 Here's the STDOUT for the command above on my device
 
 ```
-$ sv2 -i HG00096_sub.bam -v 1kgp_phase3_v8_sub.vcf -snv HG00096_sub.vcf.gz -p HG00096.ped -o HG00096_sv2 -M 
+$ sv2 -i HG00096_sub.bam -v 1kgp_phase3_v8_sub.vcf -snv HG00096_sub.vcf.gz -p HG00096.ped -o HG00096_sv2 
 
     sv2 version:1.4.0    report bugs to <dantaki at ucsd dot edu>       error messages located in /home/atreus/sv2_tutorial/sv2.err
     ************************************************
