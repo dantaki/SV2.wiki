@@ -11,7 +11,18 @@ HG00096 | chr21 | 5.2 | 250.0 | 449.0 | 109.711 | 6323985 | 45.0 | 61259
 
 ## Feature Output
 
-Feature extraction output is located in the `sv2_features/` directory in the current working directory. Feature extraction can be skipped if a directory containing SV<sup>2</sup> feature extraction output via the `-feats sv2_features/` argument. [This is useful for creating a large genotype matrix of multiple samples](https://github.com/dantaki/SV2/wiki/Options#skip-feature-extraction)
+Feature output is located in the `sv2_features/` directory in the current working directory. File names are formatted as `$SAMPLE-IID_sv2_features.txt. 
+
+The feature files contain the raw feature information used for genotyping. These features include the following:
+
+* coverage_GCcorrected	
+* discordant_ratio
+  * ratio of discordant paired-ends to concordant paired-ends
+* split_ratio
+  * ratio of split-reads to non-split reads
+* heterozygous_allele_ratio	
+  
+Feature extraction can be skipped by passing the path to a directory containing SV<sup>2</sup> feature output to the `-feats` option. 
 
 ## Genotyping Output
 
