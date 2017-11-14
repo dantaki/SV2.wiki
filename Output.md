@@ -2,6 +2,14 @@ All output is generated in the current working directory. SV<sup>2</sup> generat
 
 ---
 
+## Table of Contents
+* [Preprocessing Output](Output#preprocessing-output]
+* [Feature Output](Output#feature-output)
+* [Genotyping Output](Output#genotyping-output)
+  * [Variant Annotation)(Output#variant-annotation)
+* [Merging SV breakpoints](#merging-svs)
+---
+
 ## Preprocessing Output
 
 Preprocessing output is located in `sv2_preprocessing/` in the current working directory. Users can skip preprocessing if the output directory is passed to the `-pre` argument. [This is useful for users that wish to genotype a different set of SVs in previously processed samples](https://github.com/dantaki/SV2/wiki/Options#skip-preprocessing) 
