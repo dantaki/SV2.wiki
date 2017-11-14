@@ -91,7 +91,7 @@ Here's the STDOUT for the command above on my device
 ```
 $ sv2 -i HG00096_sub.bam -v 1kgp_phase3_v8_sub.vcf -snv HG00096_sub.vcf.gz -p HG00096.ped -o HG00096_sv2 
 
-    sv2 version:1.4.0    report bugs to <dantaki at ucsd dot edu>       error messages located in /home/atreus/sv2_tutorial/sv2.err
+    sv2 version:1.4.0    report bugs to <dantaki at ucsd dot edu>       error messages located in sv2_tutorial/sv2.err
     ************************************************
      PREPROCESSING COMPLETE <time elapsed: 0:01:00>
     ************************************************
