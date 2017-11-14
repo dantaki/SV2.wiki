@@ -24,13 +24,13 @@ The version of SV<sup>2</sup> used in this guide is `v1.4.0`. You can find the s
 
 ---
 
-## Install SV<sup>2</sup>
+## 1. Install SV<sup>2</sup>
 
 ```
 $ pip install https://github.com/dantaki/SV2/releases/download/sv2v1.4.0/sv2-1.4.0.tar.gz
 ```
 
-#### Obtain hg19 FASTA file
+#### 1.1 Obtain hg19 FASTA file
 
 Skip the commands below if you already have an indexed hg19 FASTA file
 ```
@@ -41,7 +41,7 @@ $ gunzip human_g1k_v37.fasta.gz
 $ samtools faidx human_g1k_v37.fasta
 ```
 
-#### Configure SV<sup>2</sup>
+#### 1.2 Configure SV<sup>2</sup>
 
 ```
 $ sv2 -hg19 /full/path/to/human_g1k_v37.fasta
@@ -49,7 +49,7 @@ $ sv2 -hg19 /full/path/to/human_g1k_v37.fasta
 
 --- 
 
-## Download Tutorial Files
+## 2. Download Tutorial Files
 
 ```
 $ wget http://downloads.sourceforge.net/project/sv2/sv2_tutorial.zip
@@ -73,7 +73,7 @@ $ cd sv2_tutorial/
 
 ---
 
-## Run SV<sup>2</sup>
+## 3. Run SV<sup>2</sup>
 
 ```
 $ sv2 -i HG00096_sub.bam -v 1kgp_phase3_v8_sub.vcf -snv HG00096_sub.vcf.gz -p HG00096.ped -o HG00096_sv2
@@ -105,4 +105,4 @@ $ sv2 -i HG00096_sub.bam -v 1kgp_phase3_v8_sub.vcf -snv HG00096_sub.vcf.gz -p HG
 
 ---
 
-## Joint Genotyping
+## 4. Joint Genotyping
