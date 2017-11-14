@@ -1,7 +1,4 @@
 ---
-
-# Input 
-
 1. [BAM](input#bam) 
 2. [SV Files](input#sv-input)
 3. [SNV VCF](input#snv-vcf)
