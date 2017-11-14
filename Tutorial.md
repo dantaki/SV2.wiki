@@ -1,35 +1,49 @@
-## Overview
+# Tutorial
+---
+## Synopsis 
 
-Run SV<sup>2</sup> to genotype SV called on chromosome 21 in two samples from the [1000Genomes Project](http://www.internationalgenome.org/). 
+In this tutorial you will find instructions for
+
+* SV<sup>2</sup> execution
+* Joint genotyping
+* Merging divergent breakpoints
+
+The version of SV<sup>2</sup> used in this guide is `v1.4.0`. You can find the source package under the [Release](https://github.com/dantaki/SV2/releases) tab
+
+---
+
+## Tutorial Steps
 
 1. [Install SV<sup>2</sup>](Tutorial#install-sv2)
 2. [Download Tutorial Files](Tutorial#download-tutorial-files)
-3. [Generate Sample Information Input](Tutorial#generate-sample-information-input)
-4. [Genotype SV](Tutorial#genotype-sv)
-   * [genotype individual samples](Tutorial#run-sv2-for-individual-samples)
-   * [genotype multiple samples](Tutorial#run-sv2-for-multiple-samples)
-   * [genotype samples in parallel](Tutorial#parallelize-by-sample)
-   * [skip preprocessing](Tutorial#genotype-sv-skip-preprocessing)
-   * [skip feature extraction](Tutorial#genotype-sv-skip-feature-extraction)
+3. [Run SV<sup>2</sup>](Tutorial#run-sv2)
+4. [Joint Genotyping](Tutorial#joint-genotyping)
+5. [Merge divergent breakpoints]()
+
+* [SV<sup>2</sup> Guidlines]()
 
 ---
 
 ## Install SV<sup>2</sup>
 
-
 ```
-$ pip install https://github.com/dantaki/SV2/releases/download/sv2v1.3.2/sv2-1.3.2.tar.gz
+$ pip install https://github.com/dantaki/SV2/releases/download/sv2v1.4.0/sv2-1.4.0.tar.gz
 ```
 
-A hg19 FASTA file is required to complete this tutorial.
+#### Obtain hg19 FASTA file
+
+Skip the commands below if you already have an indexed hg19 FASTA file
 ```
 $ wget ftp://ftp-trace.ncbi.nih.gov/1000genomes/ftp/technical/reference/human_g1k_v37.fasta.gz
 $ gunzip human_g1k_v37.fasta.gz
 
 # index FASTA
 $ samtools faidx human_g1k_v37.fasta
+```
 
-# configure SV<sup>2</sup>
+#### Configure SV<sup>2</sup>
+
+```
 $ sv2 -hg19 /full/path/to/human_g1k_v37.fasta
 ``` 
 
@@ -45,95 +59,50 @@ $ cd sv2_tutorial/
 
 ### Tutorial Files
 
-##### Alignments 
-* HG00096_chr21_sub.bam 
-* HG00096_chr21_sub.bam.bai
-* HG01051_chr21_sub.bam
-* HG01051_chr21_sub.bam.bai
+* `HG00096_sub.bam`
+  * Down-sampled low coverage Illumina Paired-End WGS from the 1000 Genomes Project [BWA-MEM](https://github.com/lh3/bwa) to hg19. 
 
-Included in the tutorial are down-sampled (10%) BAM files aligned using [BWA-MEM](https://github.com/lh3/bwa) to hg19. 
+* `1kgp_phase3_v8_sub.vcf`
+  * A random selection of 1000 deletions and duplications from the 1000 Genomes Project [phase 3 release](ftp://ftp-trace.ncbi.nlm.nih.gov/1000genomes/ftp/phase3/integrated_sv_map/) 
 
-**Note:** since the BAM files are down-sampled, this tutorial is merely an example on how to execute SV<sup>2</sup>
+* `HG00096_sub.vcf.gz`
+  * Variants were called with [FreeBayes](https://github.com/ekg/freebayes)using the down-sampled BAM file. The VCF file was compressed with [bgzip](http://www.htslib.org/doc/tabix.html) and indexed with [tabix](http://www.htslib.org/doc/tabix.html)
 
-##### SNV VCFs
-* HG00096_chr21.vcf.gz
-* HG00096_chr21.vcf.gz.tbi
-* HG01051_chr21.vcf.gz
-* HG01051_chr21.vcf.gz.tbi
-
-Included are SNV calls produced with [GATK Haplotype Caller](https://software.broadinstitute.org/gatk/gatkdocs/org_broadinstitute_gatk_tools_walkers_haplotypecaller_HaplotypeCaller.php). The VCFs are [bgzipped and tabix indexed](http://www.htslib.org/doc/tabix.html). SNV calls were generated using high coverage alignments not the subsampled alignments.
-
-##### SV Predictions to Genotype
-* chr21_forestSV.bed
-* ALL.wgs.integrated_sv_map_v1.20130502.chr21.sv.genotypes.vcf
-
-[ForestSV](https://sites.google.com/site/sebatlab/software-data) deletion and duplication predictions are provided in BED format. 
-
-[1000 Genomes Phase 3 integrated SV](http://ftp.1000genomes.ebi.ac.uk/vol1/ftp/phase3/integrated_sv_map) calls are included in VCF format. 
-
-##### Input Script
-* make_sv2_input.py
+* `HG00096.ped`
+  * [plink PED file](http://zzz.bwh.harvard.edu/plink/data.shtml#ped) 
 
 ---
 
-## Generate Sample Information Input
+## Run SV<sup>2</sup>
 
 ```
-$ python make_sv2_input.py
-$ ls *sv2_input.txt
-
-    HG00096_sv2_input.txt
-    HG01051_sv2_input.txt
-    sv2_input.txt # contains both samples
+$ sv2 -i HG00096_sub.bam -v 1kgp_phase3_v8_sub.vcf -snv HG00096_sub.vcf.gz -p HG00096.ped -o HG00096_sv2
 ```
+
+[Preprocessing output](https://github.com/dantaki/SV2/wiki/output#preprocessing-output) located in `sv2_preprocessing/HG00096_sv2_preprocessing.txt`
+
+[Features](https://github.com/dantaki/SV2/wiki/Output#feature-output) located in `sv2_features/HG00096_sv2_features.txt`
+
+[Genotypes](https://github.com/dantaki/SV2/wiki/Output#vcf-output) located in `sv2_genotypes/HG00096_sv2.vcf`
+
+
+Here's the STDOUT for the command above on my device
+
+```
+$ sv2 -i HG00096_sub.bam -v 1kgp_phase3_v8_sub.vcf -snv HG00096_sub.vcf.gz -p HG00096.ped -o HG00096_sv2 -M 
+
+    sv2 version:1.4.0    report bugs to <dantaki at ucsd dot edu>       error messages located in /home/atreus/sv2_tutorial/sv2.err
+    ************************************************
+     PREPROCESSING COMPLETE <time elapsed: 0:01:00>
+    ************************************************
+    *****************************************************
+     FEATURE EXTRACTION COMPLETE <time elapsed: 0:01:10>
+    *****************************************************
+    *********************************************
+     GENOTYPING COMPLETE <time elapsed: 0:01:22>
+    *********************************************
+```
+
 ---
 
-## Genotype SV
-
-### Run SV<sup>2</sup> for individual samples
-
-```
-$ sv2 -i HG00096_sv2_input.txt -b chr21_forestSV.bed -M -o HG00096_sv2
-$ sv2 -i HG01051_sv2_input.txt -b chr21_forestSV.bed -M -o HG01051_sv2
-```
-
-**Note**: supply the `-M` option since the BAM files were aligned with the [legacy `bwa mem -M` option](https://github.com/dantaki/SV2/wiki/Options#bwa-mem--m-compatibility) that flags split-reads as secondary.
-
-### Run SV<sup>2</sup> for multiple samples
-
-```
-$ sv2 -i sv2_input.txt -b chr21_forestSV.bed -M -o sv2_forestSV
-```
-
-### Parallelize by Sample
-
-When given multiple samples, SV<sup>2</sup> can run samples in parallel reducing run time.
-
-```
-# parallelize 2 samples at a time
-$ sv2 -i sv2_input.txt -b chr21_forestSV.bed -M -c 2 -o sv2_forestSV
-```
-
-### Genotype SV: Skip Preprocessing
-
-Skipping preprocessing allows the user to genotype a different set of SVs with the same samples.
-
-**Note:bangbang:** Feature files will be replaced if not saved!
-
-```
-# move ForestSV features to another location, if you generated them
-$ mv sv2_features/ sv2_forestSV_features/
-
-$ sv2 -i HG00096_sv2_input.txt -v ALL.wgs.integrated_sv_map_v1.20130502.chr21.sv.genotypes.vcf -M -pre sv2_preprocessing/ -o HG00096_1KGP
-$ sv2 -i HG01051_sv2_input.txt -v ALL.wgs.integrated_sv_map_v1.20130502.chr21.sv.genotypes.vcf -M -pre sv2_preprocessing/ -o HG01051_1KGP
-```
-
-### Genotype SV: Skip Feature Extraction
-
-Skipping feature extraction allows users to combine genotypes from multiple samples. This is useful for those who wish to create a large genotype matrix. 
-
-```
-$ sv2 -i sv2_input.txt -v ALL.wgs.integrated_sv_map_v1.20130502.chr21.sv.genotypes.vcf -pre sv2_preprocessing/ -feats sv2_features/ -M -o 1kgp_sv2
-```
-
-Output is located in `sv2_genotypes/`
+## Joint Genotyping
