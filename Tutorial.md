@@ -1,3 +1,4 @@
+# Tutorial
 ---
 ## Synopsis 
 
@@ -17,9 +18,9 @@ The version of SV<sup>2</sup> used in this guide is `v1.4.0`. You can find the s
 2. [Download Tutorial Files](Tutorial#2-download-tutorial-files)
 3. [Run SV<sup>2</sup>](Tutorial#3-run-sv2)
 4. [Joint Genotyping](Tutorial#4-joint-genotyping)
-5. [Merge divergent breakpoints]()
+5. [Merge divergent breakpoints](Tutorial#5-merge-divergent breakpoints)
 
-* [SV<sup>2</sup> Guidlines]()
+* [SV<sup>2</sup> Guidelines](Tutorial#sv2-guidelines)
 
 ---
 
@@ -61,8 +62,8 @@ $ cd sv2_tutorial/
 * `HG00096_sub.bam`
   * Down-sampled low coverage Illumina Paired-End WGS from the 1000 Genomes Project [BWA-MEM](https://github.com/lh3/bwa) to hg19. 
 
-* `1kgp_phase3_v8_sub.vcf`
-  * A random selection of 1000 deletions and duplications from the 1000 Genomes Project [phase 3 release](ftp://ftp-trace.ncbi.nlm.nih.gov/1000genomes/ftp/phase3/integrated_sv_map/) 
+* `rand_1kgp_phase3_v8.vcf`
+  * A random selection of 100 deletions and duplications from the 1000 Genomes Project [phase 3 release](ftp://ftp-trace.ncbi.nlm.nih.gov/1000genomes/ftp/phase3/integrated_sv_map/) 
 
 * `HG00096_sub.vcf.gz`
   * Variants were called with [FreeBayes](https://github.com/ekg/freebayes)using the down-sampled BAM file. The VCF file was compressed with [bgzip](http://www.htslib.org/doc/tabix.html) and indexed with [tabix](http://www.htslib.org/doc/tabix.html)
@@ -70,12 +71,19 @@ $ cd sv2_tutorial/
 * `HG00096.ped`
   * [plink PED file](http://zzz.bwh.harvard.edu/plink/data.shtml#ped) 
 
+* `sv2_tutorial_features/`
+  * directory containing features from 26 high coverage genomes from the 1000 Genomes Project
+
 ---
 
 ## 3. Run SV<sup>2</sup>
 
 ```
-$ sv2 -i HG00096_sub.bam -v 1kgp_phase3_v8_sub.vcf -snv HG00096_sub.vcf.gz -p HG00096.ped -o HG00096_sv2
+$ sv2 -i HG00096_sub.bam \
+      -v 1kgp_phase3_v8_sub.vcf \
+      -snv HG00096_sub.vcf.gz \
+      -p HG00096.ped \
+      -o HG00096_sv2
 ```
 
 [Preprocessing output](https://github.com/dantaki/SV2/wiki/output#preprocessing-output) located in `sv2_preprocessing/HG00096_sv2_preprocessing.txt`
@@ -105,3 +113,47 @@ $ sv2 -i HG00096_sub.bam -v 1kgp_phase3_v8_sub.vcf -snv HG00096_sub.vcf.gz -p HG
 ---
 
 ## 4. Joint Genotyping
+
+Refer to the [Guidelines](Tutorial#sv2-guidelines) for recommendations for joint genotyping. 
+
+Joint genotyping requires features from multiple samples, resulting in a VCF of genotypes for each sample. 
+
+```
+$ sv2 -feats sv2_tutorial_features/ -v rand_1kgp_phase3_v8.vcf -p 1kgp.ped -o 1kgp_sv2
+```
+
+This step does not require BAM files, but concatenates features from previous SV<sup>2</sup> runs. 
+
+---
+
+## 5. Merge Divergent Breakpoints
+
+Merge SV calls from [LUMPY](https://github.com/arq5x/lumpy-sv) and [Manta](https://github.com/Illumina/manta).
+
+**Note:** we pass the `pre sv2_preprocessing` option to skip preprocessing. 
+
+```
+# default merging 
+
+$ sv2 -i HG00096_sub.bam \
+      -b lumpy.bed manta.bed \
+      -snv HG00096_sub.vcf.gz \
+      -p HG00096.ped \
+      -o HG00096_merged \
+      -merge \
+      -pre sv2_preprocessing/
+```
+
+By default, breakpoints with 80% reciprocal overlap or greater to each other are merged. The variant with the highest median ALT genotype likelihood is retained. 
+
+```
+# merge breakpoints with 95% reciprocal overlap
+
+$ sv2 -i HG00096_sub.bam \
+      -b lumpy.bed manta.bed \
+      -snv HG00096_sub.vcf.gz \
+      -p HG00096.ped \
+      -o HG00096_95merged \
+      -min-ovr 0.95 
+      -pre sv2_preprocessing/ -feats sv2_features/
+```
