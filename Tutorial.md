@@ -159,3 +159,27 @@ $ sv2 -i HG00096_sub.bam \
       -min-ovr 0.95 
       -pre sv2_preprocessing/ -feats sv2_features/
 ```
+**Note:** we pass the `-feats sv2_features/` option to skip feature extraction 
+
+Quick check of the output 
+
+```
+# print number of variants 
+
+$ grep -P "^chr1" sv2_genotypes/HG00096_merged.vcf | wc -l
+    352
+$ grep -P "^chr1" sv2_genotypes/HG00096_95merged.vcf | wc -l
+    361
+```
+
+We have more variants merged with the less stringent 80% overlap requirement. 
+
+## SV<sup>2</sup> Guidelines
+
+We recommend users to genotype SVs for one sample at a time. Multiple samples can be combined at a later time, without the need for BAM files. 
+
+For joint genotyping, the user can combine SV calls from multiple samples and genotype SVs with SV<sup>2</sup> one sample at a time. Then run `$ sv2 -b my-svs.bed -feats all_features/ -p my.ped -o joint_sv2_genotypes` 
+
+`all_features/` contains SV<sup>2</sup> feature output from all samples. 
+
+
