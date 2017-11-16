@@ -17,8 +17,8 @@ The version of SV<sup>2</sup> used in this guide is `v1.4.0`. You can find the s
 1. [Install SV<sup>2</sup>](Tutorial#1-install-sv2)
 2. [Download Tutorial Files](Tutorial#2-download-tutorial-files)
 3. [Run SV<sup>2</sup>](Tutorial#3-run-sv2)
-4. [Joint Genotyping](Tutorial#4-joint-genotyping)
-5. [Merge divergent breakpoints](Tutorial#5-merge-divergent breakpoints)
+4. [Make a Genotype Matrix](Tutorial#4-genotype-matrix)
+5. [Merge divergent breakpoints](Tutorial#5-merge-divergent-breakpoints)
 
 * [SV<sup>2</sup> Guidelines](Tutorial#sv2-guidelines)
 
@@ -112,12 +112,14 @@ $ sv2 -i HG00096_sub.bam -v 1kgp_phase3_v8_sub.vcf -snv HG00096_sub.vcf.gz -p HG
 
 ---
 
-## 4. Joint Genotyping
+## 4. Genotype Matrix
 
-Refer to the [Guidelines](Tutorial#sv2-guidelines) for recommendations for joint genotyping. 
+Refer to the [Guidelines](Tutorial#sv2-guidelines) for recommendations for creating a genotype matrix. 
 
-Joint genotyping requires features from multiple samples, resulting in a VCF of genotypes for each sample. 
+Squaring off the genotype matrix requires features from multiple samples, resulting in a VCF of genotypes for each sample. 
 
+The files in `sv2_tutorial_features` are features from a selection of SV calls from the 1000 Genomes phase 3 call set produced from 26 samples from the 1000 Genomes.
+ 
 ```
 $ sv2 -feats sv2_tutorial_features/ -v rand_1kgp_phase3_v8.vcf -p 1kgp.ped -o 1kgp_sv2
 ```
