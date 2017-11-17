@@ -22,7 +22,7 @@ SV<sup>2</sup> runtime is dependent on  coverage, the number of SVs to genotype,
 
 ![alt text](https://raw.githubusercontent.com/dantaki/SV2/master/png/sv2_auc.png "SV2 Genotyping Accuracy")
 
-SV<sup>2</sup> has superior genotyping accuracy when genotyping the union of SVTyper and Manta SVs. Truth sets were generated from SNV arrays. Please refer to the [preprint](http://biorxiv.org/content/early/2017/03/17/113498) for more details.
+SV<sup>2</sup> has superior genotyping accuracy when genotyping the union of SVTyper and Manta SVs. Truth sets were generated from SNV arrays and PacBio WGS. Please refer to the [preprint](http://biorxiv.org/content/early/2017/03/17/113498) for more details.
 
 ### *De Novo* Mutations
 
