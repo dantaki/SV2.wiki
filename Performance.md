@@ -1,6 +1,20 @@
-## Performance
-
 For details of SV<sup>2</sup> genotyping performance, please refer to the [preprint](http://biorxiv.org/content/early/2017/03/17/113498) : [doi](https://doi.org/10.1101/113498)
+
+---
+
+## Table of Contents
+
+* [Runtime Performance](Performance#runtime-performance)
+* [Genotyping Accuracy](Performance#genotyping-accuracy)
+* [*De novo* Mutations](Performance#de-novo-mutations)
+
+---
+
+## Runtime Performance
+
+
+
+---
 
 ### Genotyping Accuracy
 
