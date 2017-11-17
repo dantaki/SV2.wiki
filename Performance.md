@@ -12,7 +12,7 @@ For details of SV<sup>2</sup> genotyping performance, please refer to the [prepr
 
 ## Runtime Performance
 
-SV<sup>2</sup> runtime is dependent on the coverage of the alignment file, the number of SVs to genotype, and the lengths of those SVs (longer SVs require more time for feature extraction). Below is an estimate of SV<sup>2</sup> runtime, using randomly shuffled variant positions from the 1000 Genomes phase 3 release. SV<sup>2</sup> was benchmarked on one core of an Intel Xeon E5-2680v3 processor clocked to 2.5GHz, with an estimated available RAM of 20GB.
+SV<sup>2</sup> runtime is dependent on  coverage, the number of SVs to genotype, and the lengths of those SVs (longer SVs require more time for feature extraction). Below is an estimate of SV<sup>2</sup> runtime, using randomly shuffled variant positions from the 1000 Genomes phase 3 release. SV<sup>2</sup> was benchmarked on one core of an Intel Xeon E5-2680v3 processor clocked to 2.5GHz, with an estimated available RAM of 20GB.
 
 ![alt text](https://raw.githubusercontent.com/dantaki/SV2/master/png/sv2_runtime.png "SV2 Benchmarks")
 
