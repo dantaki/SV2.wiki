@@ -82,18 +82,3 @@ GENES=NM_017774,CDKAL1,exon_2/16|NM_017774,CDKAL1,intron_3/15;
 BED output does not contain filtering information or annotations that are found in the VCF output. Both BED and VCF output are given the same file name, but with different extensions. The BED extension is `.txt`.
 
 ---
-
-## Merging SVs
-SV<sup>2</sup> provides the option to merge SV calls. By default this option is off. 
-
-If merging is specified, variants of the same type with >=80% reciprocal overlap are merged. The variant with the highest ALT genotype likelihood is retained. 
-
-Merging is performed recursively until no more variants can be merged.
-
-Users can define the minimum reciprocal overlap with the `-min-ovr <FLOAT>` option. If `-merge` is not required if `-min-ovr` is defined.
-```
-# merge SV after genotyping
-$ sv2 -i in.txt [-b ...] [-v ...] -merge
-
-# merge SV with >50% reciprocal overlap
-$ sv2 -i in.txt [-b ...] [-v ...] -min-ovr 0.5
