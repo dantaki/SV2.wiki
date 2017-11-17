@@ -104,7 +104,7 @@ Details on the required [VCF format](https://github.com/dantaki/SV2/wiki/input#v
 -snv    ...    SNV VCF file(s) 
 ```
 
-SNV information is leveraged for genotyping duplications that are between repetitive sequence; typically such SVs lack split-reads or discordant paired-ends.
+SNV calls are required to genotype duplications with imprecise breakpoints. For such variants genotyping considers both coverage and [heterozygous allele ratio](https://github.com/dantaki/SV2/wiki/Introduction#heterozygous-allele-ratio).
 
 VCF files must be compressed with [bgzip](http://www.htslib.org/doc/tabix.html) and indexed with [tabix](http://www.htslib.org/doc/tabix.html).
 
