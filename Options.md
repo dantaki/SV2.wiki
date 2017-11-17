@@ -209,7 +209,7 @@ Skipping feature extraction does not require BAM or SNV files. Additionally, mul
 
 SV<sup>2</sup> can incorporate new classifiers for genotyping. Packaged with SV<sup>2</sup> is a guide on [training new classifiers](https://github.com/dantaki/SV2/blob/master/sv2/training/sv2_training.ipynb). The output of this guide is a JSON file containing paths to the new classifier. 
 
-Pass the JSON file to the `-load-clf` argument to add more classifiers to SV<sup>2</sup>. Details for training](https://github.com/dantaki/SV2/wiki/training#adding-new-classifiers-to-sv2)
+Pass the JSON file to the `-load-clf` argument to add more classifiers to SV<sup>2</sup>. [Details for training](https://github.com/dantaki/SV2/wiki/training#adding-new-classifiers-to-sv2)
 
 ### Genotype with a New Classifier
 
