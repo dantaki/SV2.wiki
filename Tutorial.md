@@ -4,7 +4,7 @@
 In this tutorial you will find instructions for
 
 * SV<sup>2</sup> execution
-* Joint genotyping
+* Constructing a genotype matrix
 * Merging divergent breakpoints
 
 The version of SV<sup>2</sup> used in this guide is `v1.4.0`. You can find the source package under the [Release](https://github.com/dantaki/SV2/releases) tab
