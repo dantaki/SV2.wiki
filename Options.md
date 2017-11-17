@@ -181,7 +181,9 @@ Users can define the minimum reciprocal overlap required for merging SVs after g
 -pre    PATH    Preprocessing output directory. Skips preprocessing
 ```
 
-Users can skip preprocessing by passing the path of the `sv2_preprocessing/` directory  to the `-pre` argument. Doing this will instruct SV<sup>2</sup> to load the values in `sv2_preprocessing/` skipping this step. This is useful if users wish to genotype a different set of variants in previously processed samples. 
+Users can skip preprocessing by passing the path of the `sv2_preprocessing/` directory  to the `-pre` argument. Doing this will instruct SV<sup>2</sup> to load the values in `sv2_preprocessing/` skipping this step. 
+
+Skipping preprocessing is useful when genotyping a different set of variants. [Example](https://github.com/dantaki/SV2/wiki/Tutorial#5-merge-divergent-breakpoints)
 
 ### Skip Feature Extraction
 
@@ -189,7 +191,11 @@ Users can skip preprocessing by passing the path of the `sv2_preprocessing/` dir
 -feats    PATH    Feature output directory. Skips feature extraction
 ``` 
 
-Passing the path of the `sv2_features/` to the `-feats` argument will skip this step. This is useful for users that wish to generate a genotype matrix containing multiple samples. [An example of skipping feature extraction.](https://github.com/dantaki/SV2/wiki/Tutorial#genotype-sv-skip-feature-extraction)
+Passing the path of the `sv2_features/` to the `-feats` argument will skip this step. 
+
+Skipping feature extraction does not require BAM or SNV files. Additionally, multiple samples can be passed to [square off a genotype matrix](https://github.com/dantaki/SV2/wiki/Tutorial#4-genotype-matrix). 
+
+[Skipping feature extraction example](https://github.com/dantaki/SV2/wiki/Tutorial#5-merge-divergent-
 
 ---
 
@@ -203,12 +209,12 @@ Passing the path of the `sv2_features/` to the `-feats` argument will skip this 
 
 SV<sup>2</sup> can incorporate new classifiers for genotyping. Packaged with SV<sup>2</sup> is a guide on [training new classifiers](https://github.com/dantaki/SV2/blob/master/sv2/training/sv2_training.ipynb). The output of this guide is a JSON file containing paths to the new classifier. 
 
-Pass the JSON file to the `-load-clf` argument to add more classifiers to SV<sup>2</sup>. More details are located in the [Training](https://github.com/dantaki/SV2/wiki/training#adding-new-classifiers-to-sv2) section of the User Guide.
+Pass the JSON file to the `-load-clf` argument to add more classifiers to SV<sup>2</sup>. Details for training](https://github.com/dantaki/SV2/wiki/training#adding-new-classifiers-to-sv2)
 
 ### Genotype with a New Classifier
 
 ```
--clf    STR    Specify classifers for genotyping [default]
+-clf    STR    Specify classifiers for genotyping [default]
 ``` 
 
 After loading a new classifier, specify the name of the classifier in the `-clf` argument to genotype variants with that classifier. The original classifier from SV<sup>2</sup> is named `default`, and this is the default classifier. 
