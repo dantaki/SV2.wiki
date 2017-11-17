@@ -57,7 +57,7 @@ Failure to format this file correctly will result in a warning or Segmentation F
 
 ### VCF Input
 
-SV<sup>2</sup> only supports uncompressed VCF files. VCF files must contain both `END=` and `SVTYPE=` in the INFO column. `SVTYPE=` must contain either `DEL` or `DUP`.
+VCF files can be either compressed `.gz` or uncompressed. VCF files must contain both `END=` and `SVTYPE=` in the INFO column. `SVTYPE=` must contain either `DEL` or `DUP`.
 
 ---
 
