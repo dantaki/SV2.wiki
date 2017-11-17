@@ -195,7 +195,7 @@ Passing the path of the `sv2_features/` to the `-feats` argument will skip this 
 
 Skipping feature extraction does not require BAM or SNV files. Additionally, multiple samples can be passed to [square off a genotype matrix](https://github.com/dantaki/SV2/wiki/Tutorial#4-genotype-matrix). 
 
-[Skipping feature extraction example](https://github.com/dantaki/SV2/wiki/Tutorial#5-merge-divergent-
+[Skipping feature extraction example](https://github.com/dantaki/SV2/wiki/Tutorial#5-merge-divergent-breakpoints)
 
 ---
 
