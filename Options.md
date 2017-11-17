@@ -163,7 +163,7 @@ By default SV<sup>2</sup> assumes chimeric reads are flagged as supplementary (`
 -merge        Merge SV after genotyping
 ```
 
-SV<sup>2</sup> can merge breakpoints that are reciprocally overlapping by 80% (by default). This step is done reciprocally until no more SVs can be merged. The SV position with the maximum ALT genotype likelihood is retained. 
+SV<sup>2</sup> can merge breakpoints that are reciprocally overlapping by 80% (by default). This step is done recursively until no more SVs can be merged. The SV position with the maximum ALT genotype likelihood is retained. 
 
 By default SV<sup>2</sup> does not merge breakpoints. 
 
