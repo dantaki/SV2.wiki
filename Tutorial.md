@@ -87,6 +87,8 @@ $ sv2 -i HG00096_sub.bam \
       -o HG00096_sv2
 ```
 
+**Note**: This tutorial is merely an example. The BAM file has been down-sampled to low depths (<1x) inadequate for genotyping. 
+
 [Preprocessing output](https://github.com/dantaki/SV2/wiki/output#preprocessing-output) located in `sv2_preprocessing/HG00096_sv2_preprocessing.txt`
 
 [Features](https://github.com/dantaki/SV2/wiki/Output#feature-output) located in `sv2_features/HG00096_sv2_features.txt`
