@@ -51,7 +51,7 @@ $ sv2 -hg19 /full/path/to/human_g1k_v37.fasta
 ## 2. Download Tutorial Files
 
 ```
-$ wget http://downloads.sourceforge.net/project/sv2/sv2_tutorial.zip
+$ wget https://github.com/dantaki/SV2/releases/download/sv2v1.4.0/sv2_tutorial.zip
 $ unzip sv2_tutorial.zip
 $ cd sv2_tutorial/
 ```
