@@ -61,8 +61,8 @@ $ cd sv2_tutorial/
 * `HG00096_sub.bam`
   * Down-sampled low coverage Illumina Paired-End WGS from the 1000 Genomes Project [BWA-MEM](https://github.com/lh3/bwa) to hg19. 
 
-* `rand_1kgp_phase3_v8.vcf`
-  * A random selection of 100 deletions and duplications from the 1000 Genomes Project [phase 3 release](ftp://ftp-trace.ncbi.nlm.nih.gov/1000genomes/ftp/phase3/integrated_sv_map/) 
+* `1kgp_phase3_tutorial.vcf`
+  * A random selection of deletions and duplications from the 1000 Genomes Project [phase 3 release](ftp://ftp-trace.ncbi.nlm.nih.gov/1000genomes/ftp/phase3/integrated_sv_map/) 
 
 * `HG00096_sub.vcf.gz`
   * Variants were called with [FreeBayes](https://github.com/ekg/freebayes)using the down-sampled BAM file. The VCF file was compressed with [bgzip](http://www.htslib.org/doc/tabix.html) and indexed with [tabix](http://www.htslib.org/doc/tabix.html)
@@ -73,13 +73,15 @@ $ cd sv2_tutorial/
 * `sv2_tutorial_features/`
   * directory containing features from 26 high coverage genomes from the 1000 Genomes Project
 
+* `lumpy.bed` and `manta.bed` 
+   * A selection of [LUMPY](https://github.com/arq5x/lumpy-sv) and [Manta](https://github.com/Illumina/manta) predictions to merge
 ---
 
 ## 3. Run SV<sup>2</sup>
 
 ```
 $ sv2 -i HG00096_sub.bam \
-      -v 1kgp_phase3_v8_sub.vcf \
+      -v 1kgp_phase3_tutorial.vcf \
       -snv HG00096_sub.vcf.gz \
       -p HG00096.ped \
       -o HG00096_sv2
@@ -95,7 +97,7 @@ $ sv2 -i HG00096_sub.bam \
 Here's the STDOUT for the command above on my device
 
 ```
-$ sv2 -i HG00096_sub.bam -v 1kgp_phase3_v8_sub.vcf -snv HG00096_sub.vcf.gz -p HG00096.ped -o HG00096_sv2
+$ sv2 -i HG00096_sub.bam -v 1kgp_phase3_tutorial.vcf -snv HG00096_sub.vcf.gz -p HG00096.ped -o HG00096_sv2
 
     sv2 version:1.4.0    report bugs to <dantaki at ucsd dot edu>       error messages located in sv2_tutorial/sv2.err
     ************************************************
@@ -120,7 +122,7 @@ Squaring off the genotype matrix requires features from multiple samples, result
 The files in `sv2_tutorial_features` are features from a selection of SV calls from the 1000 Genomes phase 3 call set produced from 26 samples from the 1000 Genomes.
  
 ```
-$ sv2 -feats sv2_tutorial_features/ -v rand_1kgp_phase3_v8.vcf -p 1kgp.ped -o 1kgp_sv2
+$ sv2 -feats sv2_tutorial_features/ -v 1kgp_phase3_tutorial.vcf -p 1kgp.ped -o 1kgp_sv2
 ```
 
 This step does not require BAM files, but concatenates features from previous SV<sup>2</sup> runs. 
