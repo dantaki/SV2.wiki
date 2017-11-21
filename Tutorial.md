@@ -135,6 +135,8 @@ This step does not require BAM files, but concatenates features from previous SV
 
 Merge SV calls from [LUMPY](https://github.com/arq5x/lumpy-sv) and [Manta](https://github.com/Illumina/manta).
 
+Genotypes for this section are merely examples. The alignment file is down-sampled to depths (<1x) inadequate for genotyping. 
+
 **Note:** we pass the `pre sv2_preprocessing` option to skip preprocessing. 
 
 ```
