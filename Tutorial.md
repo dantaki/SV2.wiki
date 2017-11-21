@@ -65,7 +65,7 @@ $ cd sv2_tutorial/
   * A random selection of deletions and duplications from the 1000 Genomes Project [phase 3 release](ftp://ftp-trace.ncbi.nlm.nih.gov/1000genomes/ftp/phase3/integrated_sv_map/) 
 
 * `HG00096_sub.vcf.gz`
-  * Variants were called with [FreeBayes](https://github.com/ekg/freebayes)using the down-sampled BAM file. The VCF file was compressed with [bgzip](http://www.htslib.org/doc/tabix.html) and indexed with [tabix](http://www.htslib.org/doc/tabix.html)
+  * Variants were called with [FreeBayes](https://github.com/ekg/freebayes) using the down-sampled BAM file. The VCF file was compressed with [bgzip](http://www.htslib.org/doc/tabix.html) and indexed with [tabix](http://www.htslib.org/doc/tabix.html)
 
 * `HG00096.ped` and `1kgp.ped`
   * [plink PED file](http://zzz.bwh.harvard.edu/plink/data.shtml#ped) 
