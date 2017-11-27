@@ -4,7 +4,7 @@ Since SV<sup>2</sup> uses Cython, error messages may be cryptic. A `Segmentation
 
 ---
 
-### Pip install
+### Pip install error
 
 ```
 MemoryError
@@ -18,11 +18,13 @@ $ pip install --no-cache-dir https://github.com/dantaki/SV2/releases/download/sv
 
 ---
 
-### Versions < 1.4.0
+### Versions < 1.4.0 genotyping error
 
 ```
 UserWarning: Trying to unpickle estimator SVC from version pre-0.18 when using version 0.18.1. This might lead to breaking code or invalid results. Use at your own risk.
 ```
+
+**Solution:**
 
 Install scikit-learn v0.17 `pip install scikit-learn==0.17`
 
