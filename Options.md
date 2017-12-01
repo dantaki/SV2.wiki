@@ -19,6 +19,7 @@
   * [`-M`](Options#bwa-mem--m-compatibility)
   * [`-merge`](Options#merging-divergent-breakpoints)
   * [`-min-ovr`](Options#minimum-reciprocal-overlap-for-merging)
+  * [`-no-anno`](Options#genotype-without-annotating)
   * [`-pre`](Options#skip-preprocessing)
   * [`-feats`](Options#skip-feature-extraction)
 
@@ -174,6 +175,14 @@ By default SV<sup>2</sup> does not merge breakpoints.
 ``` 
 
 Users can define the minimum reciprocal overlap required for merging SVs after genotyping. The `-merge` flag is not required if `-min-ovr` option is passed. 
+
+### Genotype without annotating
+
+```
+-no-anno        Genotype without annotating        
+```
+
+Skip variant annotation with the `-no-anno` flag. By default, SV<sup>2</sup> will [annotate each variant](Output#variant-annotations). 
 
 ### Skip Preprocessing
 
