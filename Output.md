@@ -77,6 +77,8 @@ For example `chr6:20652811-20771549    DUP    hg19`:
 GENES=NM_017774,CDKAL1,exon_2/16|NM_017774,CDKAL1,intron_3/15;
 ```  
 
+Alternatively, users can skip annotation with the `-no-anno` option.
+
 ### BED Output
 
 BED output does not contain filtering information or annotations that are found in the VCF output. Both BED and VCF output are given the same file name, but with different extensions. The BED extension is `.txt`.
