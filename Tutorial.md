@@ -199,6 +199,7 @@ Then run this command to square off the genotype matrix
 `$ sv2 -b all-svs.bed -feats all_features/ -p my.ped -o joint_sv2_genotypes` 
 
 > `all_features/` contains SV<sup>2</sup> feature output from all samples. 
+
 > `my.ped` is a PED file will all the samples to merge
 
 
