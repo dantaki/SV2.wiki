@@ -59,7 +59,7 @@ $ cd sv2_tutorial/
 ### Tutorial Files
 
 * `HG00096_sub.bam`
-  * Down-sampled low coverage Illumina Paired-End WGS from the 1000 Genomes Project [BWA-MEM](https://github.com/lh3/bwa) to hg19. 
+  * Down-sampled low coverage Illumina Paired-End WGS from the 1000 Genomes Project. Aligned with [BWA-MEM](https://github.com/lh3/bwa) to hg19. 
 
 * `1kgp_phase3_tutorial.vcf`
   * A random selection of deletions and duplications from the 1000 Genomes Project [phase 3 release](ftp://ftp-trace.ncbi.nlm.nih.gov/1000genomes/ftp/phase3/integrated_sv_map/) 
