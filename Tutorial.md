@@ -192,8 +192,13 @@ We have more variants merged with the less stringent 80% overlap requirement.
 
 We recommend users to genotype SVs for one sample at a time. Multiple samples can be combined at a later time, without the need for BAM files. 
 
-For joint genotyping, the user can combine SV calls from multiple samples and genotype SVs with SV<sup>2</sup> one sample at a time. Then run `$ sv2 -b my-svs.bed -feats all_features/ -p my.ped -o joint_sv2_genotypes` 
+After running SV<sup>2</sup> for each sample, place all the `sv2_features/` output into one location (`all_features/`). Then create a BED or VCF file containing all unique SV calls `$ cat *bed | sort -k1,1d -k2,2n | uniq >all-svs.bed`.
 
-`all_features/` contains SV<sup>2</sup> feature output from all samples. 
+Then run this command to square off the genotype matrix 
+
+`$ sv2 -b all-svs.bed -feats all_features/ -p my.ped -o joint_sv2_genotypes` 
+
+> `all_features/` contains SV<sup>2</sup> feature output from all samples. 
+> `my.ped` is a PED file will all the samples to merge
 
 
