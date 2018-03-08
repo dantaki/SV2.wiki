@@ -26,7 +26,7 @@ The version of SV<sup>2</sup> used in this guide is `v1.4.0`. You can find the s
 ## 1. Install SV<sup>2</sup>
 
 ```
-$ pip install https://github.com/dantaki/SV2/releases/download/sv2v1.4.0/sv2-1.4.0.tar.gz
+$ pip install sv2
 ```
 
 #### 1.1 Obtain hg19 FASTA file
@@ -43,6 +43,10 @@ $ samtools faidx human_g1k_v37.fasta
 #### 1.2 Configure SV<sup>2</sup>
 
 ```
+# download required resource files
+$ sv2 -download
+
+# define fasta location
 $ sv2 -hg19 /full/path/to/human_g1k_v37.fasta
 ``` 
 
