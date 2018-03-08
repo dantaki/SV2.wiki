@@ -32,6 +32,7 @@
 ---
 
 * [Config Arguments](Options#config-arguments)
+  * [`-download`](Options#download)
   * [`-hg19`](Options#hg19-fasta)
   * [`-hg38`](Options#hg38-fasta)
   * [`-mm10`](Options#mm10-fasta)
@@ -231,6 +232,18 @@ After loading a new classifier, specify the name of the classifier in the `-clf`
 ---
 
 ## Config Arguments
+
+Download the required resource files
+
+### Download
+
+```
+$ sv2 -download
+```
+
+Follow the instructions when prompted. You will be asked to download a zipped file ~250MB in size. This contains documents SV<sup>2</sup> uses for filtering and annotation. The default install location is the SV<sup>2</sup> install location.
+
+### FASTA Files
 
 Before genotyping, users have to supply the full path to FASTA files for SV<sup>2</sup>. At least one FASTA file is required for SV<sup>2</sup> to run. Configuration needs only to be executed once or updated if the FASTA paths change. 
 
