@@ -26,7 +26,7 @@ Users can install with `pip` or manually install SV<sup>2</sup>.
 *Recommended*
 
 ```
-$ pip --no-cache-dir install https://github.com/dantaki/SV2/releases/download/sv2v1.4.0/sv2-1.4.0.tar.gz
+$ pip install sv2
 ```
 ---
 
@@ -35,9 +35,9 @@ $ pip --no-cache-dir install https://github.com/dantaki/SV2/releases/download/sv
 > [Source Files :floppy_disk:](#source-files)
 
 ```
-$ wget https://github.com/dantaki/SV2/releases/download/sv2v1.4.0/sv2-1.4.0.tar.gz
-$ tar -zxvf sv2-1.4.0.tar.gz
-$ cd sv2-1.4.0/
+$ wget https://github.com/dantaki/SV2/releases/download/sv2v1.4.0/sv2-1.4.1.tar.gz
+$ tar -zxvf sv2-1.4.1.tar.gz
+$ cd sv2-1.4.1/
 
 $ python setup.py install [--prefix <PYTHONPATH>]
 ```
@@ -47,6 +47,12 @@ $ python setup.py install [--prefix <PYTHONPATH>]
 ---
 
 ## Configure
+
+Download required resource files
+
+```
+$ sv2 -download
+```
 
 SV<sup>2</sup> requires one FASTA file to run.
 
@@ -70,7 +76,7 @@ Fasta files must be indexed with `samtools faidx FASTA`
 
 ```
 $ sv2 -help
-                       ____
+usage:                 ____
   _____________   ___ |___ \
  /   _____/\   \ /   // ___/
  \_____  \  \   Y   //_____)
@@ -78,7 +84,7 @@ $ sv2 -help
 /_________/   \___/
 
 Support Vector Structural Variation Genotyper
-Version 1.4.0    Author: Danny Antaki <dantaki@ucsd.edu>    github.com/dantaki/SV2
+Version 1.4.1    Author: Danny Antaki <dantaki at ucsd dot edu>    github.com/dantaki/SV2
 
   sv2 -i <bam ...> -v <vcf ...> -b <bed ...> -snv <snv vcf ...> -p <ped ...> [OPTIONS]
 
@@ -99,6 +105,7 @@ genotype arguments: github.com/dantaki/SV2/wiki/Options#genotype-arguments
   -M                  bwa mem -M compatibility, split-reads flagged as secondary instead of supplementary
   -merge              merge overlapping SV breakpoints after genotyping
   -min-ovr            minimum reciprocal overlap for merging [default: 0.8]
+  -no-anno            genotype without annotating variants   
 
   -pre                preprocessing output directory, skips preprocessing
   -feats              feature extraction output directory, skips feature extraction
@@ -110,13 +117,14 @@ classifier arguments: github.com/dantaki/SV2/wiki/Options#classifier-arguments
 
 config arguments: github.com/dantaki/SV2/wiki/Options#config-arguments
 
+  -download           download required data files
   -hg19               hg19 fasta file
   -hg38               hg38 fasta file
   -mm10               mm10 fasta file
-
+  
 optional arguments:
  
-  -L, -log            log file for standard error messages [default: sv2.err]
+  -L, -log            log file for standard error messages [default: STDOUT]
   -T, -tmp-dir        directory for temporary files [default: working directory]
   -s, -seed           random seed for preprocessing shuffling [default: 42]
   -o, -out            output prefix [default: sv2_genotypes]
