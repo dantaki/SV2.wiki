@@ -16,6 +16,17 @@ MemoryError
 $ pip install --no-cache-dir https://github.com/dantaki/SV2/releases/download/sv2v1.4.0/sv2-1.4.0.tar.gz
 ```
 
+```
+ImportError: No module named Cython.Build
+```
+
+**Solution**: reinstall cython
+
+```
+$ pip install cython --upgrade
+$ pip install sv2
+```
+
 ---
 
 ### Versions < 1.4.0 genotyping error
