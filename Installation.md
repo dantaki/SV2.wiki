@@ -76,7 +76,7 @@ Fasta files must be indexed with `samtools faidx FASTA`
 
 ```
 $ sv2 -help
-usage:                 ____
+                       ____
   _____________   ___ |___ \
  /   _____/\   \ /   // ___/
  \_____  \  \   Y   //_____)
@@ -84,7 +84,7 @@ usage:                 ____
 /_________/   \___/
 
 Support Vector Structural Variation Genotyper
-Version 1.4.1    Author: Danny Antaki <dantaki at ucsd dot edu>    github.com/dantaki/SV2
+Version 1.4.3    Author: Danny Antaki <dantaki at ucsd dot edu>    github.com/dantaki/SV2
 
   sv2 -i <bam ...> -v <vcf ...> -b <bed ...> -snv <snv vcf ...> -p <ped ...> [OPTIONS]
 
@@ -128,8 +128,10 @@ optional arguments:
   -T, -tmp-dir        directory for temporary files [default: working directory]
   -s, -seed           random seed for preprocessing shuffling [default: 42]
   -o, -out            output prefix [default: sv2_genotypes]
+  -O, -odir           output path, location for sv2 output directories [default: working directory]
 
-  -h, -help          show this message and exit
+  -h, -help           show this message and exit
+
 ```
 If you get this error: `Error detail: Resource temporarily unavailable` there is not enough memory to run SV<sup>2</sup> in your shell.
 
