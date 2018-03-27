@@ -43,6 +43,7 @@
   * [`-L, -log`](Options#log-file)
   * [`-T, -tmp-dir`](Options#temporary-directory)
   * [`-s, -seed`](Options#random-seed)
+  * [`-O, -odir`](Options#output-path)
   * [`-o, -out`](Options#output)
 
 ---
@@ -297,6 +298,16 @@ SV<sup>2</sup> generates temporary files that are placed by default in `$WORKING
 ```  
 
 During preprocessing, SV<sup>2</sup> randomly selects reads from each chromosome to generate basic alignment statistics. The random seed is set at 42. 
+
+### Output Path
+
+```
+-O, -odir    PATH    output path, location for sv2 output directories [default: working directory]
+```
+
+Path to SV<sup>2</sup> output directories. Default is current working directory. 
+
+---
 
 ### Output
 
